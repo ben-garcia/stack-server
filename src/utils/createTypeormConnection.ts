@@ -14,6 +14,19 @@ const getDataSourceOptions = (): DataSourceOptions => {
       synchronize: false, // typically false in production
     };
   }
+  if (process.env.NODE_ENV === 'test') {
+    return {
+      type: 'postgres',
+      host: 'localhost',
+      port: 5432,
+      username: 'postgres', // adjust to your local dev credentials
+      password: '',
+      database: 'stack_test',
+      entities: [User, Channel, DirectMessage, Message, Workspace],
+      synchronize: true,
+      logging: false,
+    };
+  }
 
   return {
     type: 'postgres',

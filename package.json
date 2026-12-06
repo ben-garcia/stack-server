@@ -12,6 +12,7 @@
     "postinstall": "npm run clean && npm run build",
     "start": "node dist/src/index.js",
     "start:dev": "NODE_ENV=development nodemon --exec ts-node src/index.ts",
+    "start:test": "NODE_ENV=test nodemon --exec ts-node src/index.ts",
     "test": "jest --watch --runInBand",
     "test:coverage": "jest --runInBand --collectCoverage"
   },
