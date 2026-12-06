@@ -169,9 +169,10 @@ class App {
     this.app.use(
       session({
         cookie: {
-          domain: isProduction
-            ? 'stackapplication.herokuapp.com'
-            : 'localhost:3000',
+          // domain: isProduction
+          //   ? 'stackapplication.herokuapp.com'
+          //   : 'localhost:3000',
+          ...(isProduction ? { domain: 'stackapplication.herokuapp.com' } : {}),
           httpOnly: true, // default
           maxAge: 1000 * 60 * 60 * 24 * 30, // 1 month
           partitioned: isProduction ? true : false,
@@ -199,7 +200,7 @@ class App {
       this.app.use(`/api${controller.path}`, controller.router);
     });
 
-    if (process.env.NODE_ENV === 'development') {
+    if (process.env.NODE_ENV === 'test') {
       // add routes for e2e tests
       addTestRoutes(this.app);
     }
