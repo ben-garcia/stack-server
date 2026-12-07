@@ -126,7 +126,7 @@ class ChannelController implements Controller {
         delete (m as { updatedAt?: Date }).updatedAt;
       });
 
-      if (channel!.members!.length > 0) {
+      if (channel && channel.members && channel!.members!.length > 0) {
         // having passed userSession middleware
         const { userId, username } = req.session as any;
         // save to Redis with a 1 hour expiration
@@ -218,78 +218,6 @@ class ChannelController implements Controller {
       res.status(409).json({ error: e });
     }
   };
-
-  // public createChannel = async (req: Request, res: Response) => {
-  //   try {
-  //     // verify that the channel being created matches schema.
-  //     const validatedChannel = await this.schema.validateAsync(
-  //       req.body.channel
-  //     );
-  //     // get the user id
-  //     const { userId, username } = req.session as any;
-  //     // store the users to add as members
-  //     const members: User[] = [];
-  //     // get the creator of the channel
-  //     const user = await this.userService.getById(userId as number);
-  //
-  //     if (user) {
-  //       members.push(user);
-  //     }
-  //
-  //     // only query the db if there is at least 2 members(including the user)
-  //     // and channel should be set to public
-  //     if (req.body.channel.members?.length > 1 && !validatedChannel.private) {
-  //       req.body.channel.members.forEach(async (u: string) => {
-  //         // query the db for the username
-  //         const newMember = await this.userService.getByUsername(u);
-  //
-  //         // if there is record,
-  //         // add it the members array
-  //         if (newMember) {
-  //           members.push(newMember);
-  //         }
-  //       });
-  //     }
-  //
-  //     const workspace = await this.workspaceService.getWorkspaceById(
-  //       Number(validatedChannel!.workspace)
-  //     );
-  //
-  //     if (workspace) {
-  //       // if no errors then add the record
-  //       const channel = await this.channelService.create({
-  //         name: validatedChannel.name,
-  //         description: validatedChannel.description,
-  //         private: validatedChannel.private,
-  //         workspace,
-  //         members: [...members],
-  //       });
-  //
-  //       // remove the workspace before sending it
-  //       delete (channel as { workspace?: any }).workspace;
-  //       // remove the members before sending to the client
-  //       delete (channel as any).members;
-  //
-  //       // remove members passwords
-  //       channel.members.forEach((innerUser: User) => {
-  //         // eslint-disable-next-line no-param-reassign
-  //         delete (innerUser as { hashPassword?: any }).hashPassword;
-  //         // eslint-disable-next-line no-param-reassign
-  //         delete (innerUser as { password?: string }).password;
-  //       });
-  //
-  //       // Having added a another channel, delete channels from Redis
-  //       // which will cause the server to qeury the db for the updated list
-  //       this.redisService.deleteKey(`user:${userId}-${username}:channels`);
-  //
-  //       res.status(201).json({ message: 'Channel Created', channel });
-  //     }
-  //   } catch (e) {
-  //     // eslint-disable-next-line
-  //     console.log('createChannel Error: ', e);
-  //     res.status(409).json({ error: e });
-  //   }
-  // };
 
   public updateChannel = async (req: Request, res: Response) => {
     try {

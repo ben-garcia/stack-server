@@ -55,6 +55,9 @@ const addTestRoutes = (app: Application) => {
     await AppDataSource.getRepository<Channel>(Channel).query(
       'DELETE FROM channels'
     );
+    await AppDataSource.getRepository<Channel>(Channel).query(
+      'DELETE FROM user_workspaces'
+    );
     await AppDataSource.getRepository<Workspace>(Workspace).query(
       'DELETE FROM workspaces'
     );
