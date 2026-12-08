@@ -1,5 +1,5 @@
 import checkUserSession from './userSession';
-import checkRedis from './redis';
+import checkRedis, { closeRedisClient } from './redis';
 import checkForTestAccounts from './testAccounts';
 
-export { checkForTestAccounts, checkRedis, checkUserSession };
+export { checkForTestAccounts, checkRedis, closeRedisClient, checkUserSession };

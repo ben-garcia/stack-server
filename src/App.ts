@@ -5,7 +5,7 @@ import session from 'express-session';
 import helmet from 'helmet';
 import http from 'http';
 import morgan from 'morgan';
-import Redis from 'ioredis';
+import { Redis } from 'ioredis';
 import socketio from 'socket.io';
 
 import { addTestRoutes } from './utils';
@@ -147,7 +147,7 @@ class App {
 
     this.server.listen(port, () => {
       // eslint-disable-next-line no-console
-      console.log(`Listening on port ${port}`);
+      console.log(`App is listening on port ${port}.`);
     });
   }
 
