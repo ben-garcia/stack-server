@@ -27,6 +27,14 @@ type Entities =
   | 'channels'
   | 'messages'
   | 'directMessages';
+type RedisKey =
+  | 'sess'
+  | 'workspaces'
+  | 'teammates'
+  | 'channels'
+  | 'directMessages'
+  | 'members'
+  | 'messages';
 
 class TestUtils {
   private connection: DataSource;
@@ -85,7 +93,7 @@ class TestUtils {
    *
    * @param keysToMatch the keys to remove
    */
-  async clearKeys(...keysToMatch: string[]): Promise<void> {
+  async clearKeys(...keysToMatch: RedisKey[]): Promise<void> {
     if (keysToMatch.length === 0) {
       return;
     }
@@ -100,7 +108,7 @@ class TestUtils {
       );
 
       const matched = keys.filter(key =>
-        keysToMatch.some(target => key.includes(target))
+        keysToMatch.some(target => key.includes(target as string))
       );
       keysToDelete.push(...matched);
 
