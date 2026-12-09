@@ -58,7 +58,7 @@ describe('Channel Routes', () => {
 
   afterAll(async () => {
     await testUtils.clearTables('users', 'workspaces', 'channels');
-    await testUtils.clearKeys('sess', 'workspaces', 'channels');
+    await testUtils.clearKeys('sess', 'workspaces', 'channels', 'members');
     await testUtils.closeConnection();
   });
 
