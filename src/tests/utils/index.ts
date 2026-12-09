@@ -100,7 +100,7 @@ class TestUtils {
       );
 
       const matched = keys.filter(key =>
-        keysToMatch.some(target => key.startsWith(target) || key === target)
+        keysToMatch.some(target => key.includes(target))
       );
       keysToDelete.push(...matched);
 
