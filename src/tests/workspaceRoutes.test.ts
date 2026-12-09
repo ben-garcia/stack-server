@@ -37,7 +37,7 @@ describe('Workspace Routes', () => {
   });
 
   afterAll(async () => {
-    await testUtils.clearKeys('sess', 'workspaces');
+    await testUtils.clearKeys('sess', 'workspaces', 'teammates');
     await testUtils.clearTables('users', 'workspaces');
     await testUtils.closeConnection();
   });
