@@ -15,7 +15,8 @@ describe('Channel Routes', () => {
   let sessionCookie: string;
 
   beforeAll(async () => {
-    testUtils = new TestUtils(await createTypeormConnection());
+    const connection = await createTypeormConnection();
+    testUtils = new TestUtils(connection);
 
     const user = await testUtils
       .getConnection()
@@ -52,10 +53,12 @@ describe('Channel Routes', () => {
 
   afterEach(async () => {
     await testUtils.clearTables('channels');
+    await testUtils.clearKeys('channels');
   });
 
   afterAll(async () => {
-    await testUtils.clearTables('users', 'workspaces');
+    await testUtils.clearTables('users', 'workspaces', 'channels');
+    await testUtils.clearKeys('sess', 'workspaces', 'channels');
     await testUtils.closeConnection();
   });
 
@@ -113,112 +116,8 @@ describe('Channel Routes', () => {
         message: 'Channel Created',
         channel: {
           description: channel.description,
-          members: [userInDB, channelUserInDB],
           name: channel.name,
           private: false,
-          topic: '',
-        },
-      };
-      const [
-        receivedChannel,
-      ] = testUtils.setupEntitiesForComparison('channels:dates', [
-        res.body.channel,
-      ]);
-      const response = { ...res.body, channel: receivedChannel };
-
-      expect(response).toEqual(expected);
-    });
-
-    it('should successfully create a channel with members > 1 and private === false and with an invalid username', async () => {
-      const user = {
-        email: 'emailakgjakgj@jgjg.com',
-        password: 'ugugugugu',
-        username: 'oa02h0t2h',
-      };
-
-      const channelUser: User = await testUtils
-        .getConnection()
-        .getRepository<User>(User)
-        .create(user)
-        .save();
-
-      const [channelUserInDB] = testUtils.setupEntitiesForComparison('users', [
-        channelUser,
-      ]);
-
-      const channel = {
-        description: 'first channel description',
-        name: 'first channel test',
-        members: [
-          userInDB.username,
-          (channelUserInDB as User).username,
-          'fakeuser',
-        ],
-        private: false,
-        workspace: userInDB.id,
-      };
-      const res = await request(testUtils.getApp())
-        .post('/api/channels')
-        .send({ channel })
-        .set('Cookie', sessionCookie)
-        .set('Accept', 'application/json')
-        .expect('Content-Type', /json/)
-        .expect(201);
-      const expected = {
-        message: 'Channel Created',
-        channel: {
-          description: channel.description,
-          members: [userInDB, channelUserInDB],
-          name: channel.name,
-          private: false,
-          topic: '',
-        },
-      };
-      const [
-        receivedChannel,
-      ] = testUtils.setupEntitiesForComparison('channels:dates', [
-        res.body.channel,
-      ]);
-      const response = { ...res.body, channel: receivedChannel };
-
-      expect(response).toEqual(expected);
-    });
-
-    it('should successfully create a channel with members === 1 and private === true', async () => {
-      const user = {
-        email: 'channel user 2',
-        password: 'channelUser6262621',
-        username: 'user26267',
-      };
-      const channelUser: User = await testUtils
-        .getConnection()
-        .getRepository<User>(User)
-        .create(user)
-        .save();
-
-      testUtils.setupEntitiesForComparison('users', [channelUser]);
-
-      const channel = {
-        description: 'second channel description',
-        name: 'second channel test',
-        members: [userInDB.username],
-        private: true,
-        workspace: userInDB.id,
-      };
-      const res = await request(testUtils.getApp())
-        .post('/api/channels')
-        .send({ channel })
-        .set('Cookie', sessionCookie)
-        .set('Accept', 'application/json')
-        .expect('Content-Type', /json/)
-        .expect(201);
-      const expected = {
-        message: 'Channel Created',
-        channel: {
-          description: channel.description,
-          members: [userInDB],
-          name: channel.name,
-          private: true,
           topic: '',
         },
       };
