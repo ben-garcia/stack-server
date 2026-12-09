@@ -10,15 +10,17 @@ describe('Authentication Routes', () => {
   let testUtils: TestUtils;
 
   beforeAll(async () => {
-    testUtils = new TestUtils(await createTypeormConnection());
+    const connection = await createTypeormConnection();
+    testUtils = new TestUtils(connection);
   });
 
   afterEach(async () => {
-    testUtils.clearTables('users');
+    await testUtils.clearTables('users');
+    await testUtils.getRedisClient().flushall();
   });
 
   afterAll(async () => {
-    testUtils.closeConnection();
+    await testUtils.closeConnection();
   });
 
   describe('POST /api/auth/register', () => {
@@ -151,8 +153,8 @@ describe('Authentication Routes', () => {
         .save();
 
       // remove hashPassword method and password property
-      delete userInDB.hashPassword;
-      delete userInDB.password;
+      delete (userInDB as { hashPassword?: any }).hashPassword;
+      delete (userInDB as { password?: string }).password;
 
       const response = await request(testUtils.getApp())
         .post('/api/auth/login')
