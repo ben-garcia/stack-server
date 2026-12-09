@@ -14,7 +14,8 @@ describe('DirectMessage Routes', () => {
   let sessionCookie: string;
 
   beforeAll(async () => {
-    testUtils = new TestUtils(await createTypeormConnection());
+    const connection = await createTypeormConnection();
+    testUtils = new TestUtils(connection);
 
     userInDB = await testUtils
       .getConnection()
@@ -51,10 +52,18 @@ describe('DirectMessage Routes', () => {
 
   afterEach(async () => {
     await testUtils.clearTables('directMessages');
+    await testUtils.clearKeys('directMessages');
   });
 
   afterAll(async () => {
     await testUtils.clearTables('users', 'workspaces', 'channels');
+    await testUtils.clearKeys(
+      'sess',
+      'workspaces',
+      'channels',
+      'directMessages'
+    );
+    await testUtils.closeConnection();
   });
 
   describe('POST /api/direct-messages', () => {
