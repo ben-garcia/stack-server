@@ -19,7 +19,7 @@ const getDataSourceOptions = (): DataSourceOptions => {
       type: 'postgres',
       host: 'localhost',
       port: 5432,
-      username: 'postgres', // adjust to your local dev credentials
+      username: 'postgres',
       password: '',
       database: 'stack_test',
       entities: [User, Channel, DirectMessage, Message, Workspace],
@@ -32,7 +32,7 @@ const getDataSourceOptions = (): DataSourceOptions => {
     type: 'postgres',
     host: 'localhost',
     port: 5432,
-    username: 'postgres', // adjust to your local dev credentials
+    username: 'postgres',
     password: '',
     database: 'stack_development',
     entities: [User, Channel, DirectMessage, Message, Workspace],
@@ -46,6 +46,7 @@ export const createTypeormConnection = async (): Promise<DataSource> => {
   if (!AppDataSource.isInitialized) {
     await AppDataSource.initialize();
   }
+
   return AppDataSource;
 };
 

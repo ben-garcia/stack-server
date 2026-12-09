@@ -1,5 +1,5 @@
 import Redis from 'ioredis';
-import { getRepository, Connection } from 'typeorm';
+import { DataSource } from 'typeorm';
 
 import {
   AuthenticationController,
@@ -17,6 +17,7 @@ import {
   WorkspaceService,
 } from '../../services';
 import { Channel, DirectMessage, Message, User, Workspace } from '../../entity';
+import { closeRedisClient, getRedisClient } from '../../middlewares/redis';
 import App from '../../App';
 
 type Entity = User | Workspace | Channel | Message | DirectMessage;
@@ -28,11 +29,13 @@ type Entities =
   | 'directMessages';
 
 class TestUtils {
-  private connection: Connection;
+  private connection: DataSource;
+  private redisClient: Redis;
   private app: App;
 
-  constructor(connection: Connection) {
+  constructor(connection: DataSource) {
     this.connection = connection;
+    this.redisClient = getRedisClient();
     this.initApp();
   }
 
@@ -55,6 +58,9 @@ class TestUtils {
     if (tables.includes('workspaces')) {
       await this.connection
         .getRepository<Workspace>(Workspace)
+        .query('DELETE FROM user_workspaces');
+      await this.connection
+        .getRepository<Workspace>(Workspace)
         .query('DELETE FROM workspaces');
     }
     if (tables.includes('users')) {
@@ -65,47 +71,102 @@ class TestUtils {
   }
 
   async closeConnection(): Promise<void> {
-    await this.connection.close();
+    if (this.connection.isInitialized) {
+      await this.connection.destroy();
+    }
+
+    await closeRedisClient();
+  }
+
+  /**
+   * Delete keysToMatch from the Redis instance.
+   *
+   * Given that I am testing against a real Redis instance, I need to keepkeys.
+   *
+   * @param keysToMatch the keys to remove
+   */
+  async clearKeys(...keysToMatch: string[]): Promise<void> {
+    if (keysToMatch.length === 0) {
+      return;
+    }
+
+    const keysToDelete: string[] = [];
+
+    const scanCursor = async (cursor: string): Promise<void> => {
+      const [nextCursor, keys] = await this.redisClient.scan(
+        cursor,
+        'COUNT',
+        100
+      );
+
+      const matched = keys.filter(key =>
+        keysToMatch.some(target => key.startsWith(target) || key === target)
+      );
+      keysToDelete.push(...matched);
+
+      if (nextCursor !== '0') {
+        await scanCursor(nextCursor);
+      }
+    };
+
+    await scanCursor('0');
+
+    if (keysToDelete.length > 0) {
+      await this.redisClient.del(...keysToDelete);
+    }
   }
 
   getApp() {
     return this.app.app;
   }
 
-  getConnection(): Connection {
+  getRedisClient() {
+    return this.redisClient;
+  }
+
+  getConnection(): DataSource {
     return this.connection;
   }
 
   initApp(): void {
+    const userRepository = this.connection.getRepository<User>(User);
+    const channelRepository = this.connection.getRepository<Channel>(Channel);
+    const messageRepository = this.connection.getRepository<Message>(Message);
+    const directMessageRepository = this.connection.getRepository<
+      DirectMessage
+    >(DirectMessage);
+    const workspaceRepository = this.connection.getRepository<Workspace>(
+      Workspace
+    );
+    const redisService = new RedisService(this.redisClient);
+
     this.app = new App(
       [
-        new AuthenticationController(
-          new UserService(getRepository<User>(User))
-        ),
+        new AuthenticationController(new UserService(userRepository)),
         new ChannelController(
-          new ChannelService(getRepository<Channel>(Channel)),
-          new RedisService(new Redis({ password: 'ben' })),
-          new UserService(getRepository<User>(User)),
-          new WorkspaceService(getRepository<Workspace>(Workspace))
+          new ChannelService(channelRepository),
+          redisService,
+          new UserService(userRepository),
+          new WorkspaceService(workspaceRepository)
         ),
         new DirectMessageController(
-          new DirectMessageService(getRepository<DirectMessage>(DirectMessage)),
-          new RedisService(new Redis({ password: 'ben' })),
-          new UserService(getRepository<User>(User))
+          new DirectMessageService(directMessageRepository),
+          redisService,
+          new UserService(userRepository)
         ),
         new MessageController(
-          new ChannelService(getRepository<Channel>(Channel)),
-          new MessageService(getRepository<Message>(Message)),
-          new RedisService(new Redis({ password: 'ben' })),
-          new UserService(getRepository<User>(User))
+          new ChannelService(channelRepository),
+          new MessageService(messageRepository),
+          redisService,
+          new UserService(userRepository)
         ),
         new WorkspaceController(
-          new RedisService(new Redis({ password: 'ben' })),
-          new UserService(getRepository<User>(User)),
-          new WorkspaceService(getRepository<Workspace>(Workspace))
+          redisService,
+          new UserService(userRepository),
+          new WorkspaceService(workspaceRepository)
         ),
       ],
-      {} as any
+      this.redisClient
     );
   }
 

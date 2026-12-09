@@ -22,7 +22,7 @@ describe('MessageService', () => {
       const params = {
         order: { createdAt: 'ASC' },
         relations: ['user'],
-        where: { channel: 1 },
+        where: { channel: { id: 1 } },
       };
 
       messageService.getAllByChannelId(1);

@@ -23,8 +23,8 @@ describe('DirectMessageService', () => {
         order: { createdAt: 'ASC' },
         relations: ['user'],
         where: [
-          { user: 1, workspaceId: 2 },
-          { user: 3, workspaceId: 2 },
+          { user: { id: 1 }, workspaceId: 2 },
+          { user: { id: 3 }, workspaceId: 2 },
         ],
       };
 

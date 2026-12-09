@@ -23,7 +23,7 @@ describe('ChannelService', () => {
     it('should call findOne method from the model', () => {
       channelService.getById(1);
       expect(mockModel.findOne).toHaveBeenCalledTimes(1);
-      expect(mockModel.findOne).toHaveBeenCalledWith(1);
+      expect(mockModel.findOne).toHaveBeenCalledWith({ where: { id: 1 } });
     });
   });
 
