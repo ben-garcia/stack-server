@@ -16,7 +16,8 @@ describe('Message Routes', () => {
   let sessionCookie: string;
 
   beforeAll(async () => {
-    testUtils = new TestUtils(await createTypeormConnection());
+    const connection = await createTypeormConnection();
+    testUtils = new TestUtils(connection);
 
     userInDB = await testUtils
       .getConnection()
@@ -71,10 +72,18 @@ describe('Message Routes', () => {
 
   afterEach(async () => {
     await testUtils.clearTables('messages');
+    await testUtils.clearKeys('messages');
   });
 
   afterAll(async () => {
-    await testUtils.clearTables('users', 'workspaces', 'channels');
+    await testUtils.clearTables('users', 'workspaces', 'channels', 'messages');
+    await testUtils.clearKeys(
+      'sess',
+      'workspaces',
+      'channels',
+      'messages',
+      'members'
+    );
     await testUtils.closeConnection();
   });
 
