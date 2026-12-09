@@ -13,7 +13,8 @@ describe('Workspace Routes', () => {
   let sessionCookie: string;
 
   beforeAll(async () => {
-    testUtils = new TestUtils(await createTypeormConnection());
+    const connection = await createTypeormConnection();
+    testUtils = new TestUtils(connection);
 
     userInDB = await testUtils
       .getConnection()
@@ -32,10 +33,13 @@ describe('Workspace Routes', () => {
 
   afterEach(async () => {
     await testUtils.clearTables('workspaces');
+    await testUtils.clearKeys('workspaces');
   });
 
   afterAll(async () => {
+    await testUtils.clearKeys('sess', 'workspaces');
     await testUtils.clearTables('users', 'workspaces');
+    await testUtils.closeConnection();
   });
 
   describe('POST /api/workspaces', () => {
@@ -47,7 +51,7 @@ describe('Workspace Routes', () => {
       const response = await request(testUtils.getApp())
         .post('/api/workspaces')
         .send(workspace)
-        .set('Accept', 'applicatiion/json')
+        .set('Accept', 'application/json')
         .expect('Content-Type', /json/)
         .expect(401);
       const expected = {
@@ -70,7 +74,7 @@ describe('Workspace Routes', () => {
         .post('/api/workspaces')
         .send(workspace)
         .set('Cookie', sessionCookie)
-        .set('Accept', 'applicatiion/json')
+        .set('Accept', 'application/json')
         .expect('Content-Type', /json/)
         .expect(201);
       const expected = {
@@ -90,7 +94,7 @@ describe('Workspace Routes', () => {
         .post('/api/workspaces')
         .send(workspace)
         .set('Cookie', sessionCookie)
-        .set('Accept', 'applicatiion/json')
+        .set('Accept', 'application/json')
         .expect('Content-Type', /json/)
         .expect(404);
       const expected = {
@@ -107,7 +111,7 @@ describe('Workspace Routes', () => {
       const response = await request(testUtils.getApp())
         .put('/api/workspaces/1')
         .send(teammatesToAdd)
-        .set('Accept', 'applicatiion/json')
+        .set('Accept', 'application/json')
         .expect('Content-Type', /json/)
         .expect(401);
       const expected = {
@@ -170,7 +174,7 @@ describe('Workspace Routes', () => {
         .put(`/api/workspaces/${workspaceInDB.id}`)
         .send(teammatesToAdd)
         .set('Cookie', sessionCookie)
-        .set('Accept', 'applicatiion/json')
+        .set('Accept', 'application/json')
         .expect('Content-Type', /json/)
         .expect(200);
       const expected = {
@@ -204,7 +208,7 @@ describe('Workspace Routes', () => {
         .put(`/api/workspaces/${workspaceInDB.id}`)
         .send(teammatesToAdd)
         .set('Cookie', sessionCookie)
-        .set('Accept', 'applicatiion/json')
+        .set('Accept', 'application/json')
         .expect('Content-Type', /json/)
         .expect(400);
       const expected = {
@@ -238,7 +242,7 @@ describe('Workspace Routes', () => {
         .put(`/api/workspaces/${workspaceInDB.id}`)
         .send(teammatesToAdd)
         .set('Cookie', sessionCookie)
-        .set('Accept', 'applicatiion/json')
+        .set('Accept', 'application/json')
         .expect('Content-Type', /json/)
         .expect(403);
       const expected = {
@@ -303,7 +307,7 @@ describe('Workspace Routes', () => {
         .put(`/api/workspaces/${workspaceInDB.id}`)
         .send(teammatesToAdd)
         .set('Cookie', sessionCookie)
-        .set('Accept', 'applicatiion/json')
+        .set('Accept', 'application/json')
         .expect('Content-Type', /json/)
         .expect(200);
       const expected = {
@@ -319,7 +323,7 @@ describe('Workspace Routes', () => {
     it('should fail when request is missing session cookie', async () => {
       const response = await request(testUtils.getApp())
         .get('/api/workspaces')
-        .set('Accept', 'applicatiion/json')
+        .set('Accept', 'application/json')
         .expect('Content-Type', /json/)
         .expect(401);
       const expected = {
@@ -361,7 +365,7 @@ describe('Workspace Routes', () => {
       const response = await request(testUtils.getApp())
         .get('/api/workspaces')
         .set('Cookie', sessionCookie)
-        .set('Accept', 'applicatiion/json')
+        .set('Accept', 'application/json')
         .expect('Content-Type', /json/)
         .expect(200);
       const expected = {
@@ -383,11 +387,11 @@ describe('Workspace Routes', () => {
     });
 
     it('should successfully return an empty array when workspaces.length === 0', async () => {
-      testUtils.clearTables('workspaces');
+      await testUtils.clearTables('workspaces');
       const response = await request(testUtils.getApp())
         .get('/api/workspaces')
         .set('Cookie', sessionCookie)
-        .set('Accept', 'applicatiion/json')
+        .set('Accept', 'application/json')
         .expect('Content-Type', /json/)
         .expect(200);
       const expected = { workspaces: [] };
@@ -400,7 +404,7 @@ describe('Workspace Routes', () => {
     it('should fail when request is missing session cookie', async () => {
       const response = await request(testUtils.getApp())
         .get('/api/workspaces/1')
-        .set('Accept', 'applicatiion/json')
+        .set('Accept', 'application/json')
         .expect('Content-Type', /json/)
         .expect(401);
       const expected = {
@@ -439,7 +443,7 @@ describe('Workspace Routes', () => {
       const response = await request(testUtils.getApp())
         .get(`/api/workspaces/${workspaceInDB.id}`)
         .set('Cookie', sessionCookie)
-        .set('Accept', 'applicatiion/json')
+        .set('Accept', 'application/json')
         .expect('Content-Type', /json/)
         .expect(200);
       const expected = {
@@ -470,7 +474,7 @@ describe('Workspace Routes', () => {
       const response = await request(testUtils.getApp())
         .get(`/api/workspaces/${workspaceInDB.id}`)
         .set('Cookie', sessionCookie)
-        .set('Accept', 'applicatiion/json')
+        .set('Accept', 'application/json')
         .expect('Content-Type', /json/)
         .expect(200);
       const expected = {
