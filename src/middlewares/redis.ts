@@ -38,11 +38,13 @@ function createRedisInstance(): Redis {
     });
   }
 
-  instance.on('ready', () => {
-    const port = instance.options.port ?? 6379;
-    // eslint-disable-next-line no-console
-    console.log(`Redis connection established on port ${port}.`);
-  });
+  if (process.env.NODE_ENV !== 'test') {
+    instance.on('ready', () => {
+      const port = instance.options.port ?? 6379;
+      // eslint-disable-next-line no-console
+      console.log(`Redis connection established on port ${port}.`);
+    });
+  }
 
   instance.on('error', err => {
     // eslint-disable-next-line no-console

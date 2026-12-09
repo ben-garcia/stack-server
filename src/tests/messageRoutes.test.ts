@@ -77,13 +77,7 @@ describe('Message Routes', () => {
 
   afterAll(async () => {
     await testUtils.clearTables('users', 'workspaces', 'channels', 'messages');
-    await testUtils.clearKeys(
-      'sess',
-      'workspaces',
-      'channels',
-      'messages',
-      'members'
-    );
+    await testUtils.clearKeys('sess', 'workspaces', 'channels', 'messages');
     await testUtils.closeConnection();
   });
 
