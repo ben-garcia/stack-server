@@ -22,11 +22,7 @@ import App from '../../App';
 
 type Entity = User | Workspace | Channel | Message | DirectMessage;
 type Entities =
-  | 'users'
-  | 'workspaces'
-  | 'channels'
-  | 'messages'
-  | 'directMessages';
+  'users' | 'workspaces' | 'channels' | 'messages' | 'directMessages';
 type RedisKey =
   | 'sess'
   | 'workspaces'
@@ -140,12 +136,10 @@ class TestUtils {
     const userRepository = this.connection.getRepository<User>(User);
     const channelRepository = this.connection.getRepository<Channel>(Channel);
     const messageRepository = this.connection.getRepository<Message>(Message);
-    const directMessageRepository = this.connection.getRepository<
-      DirectMessage
-    >(DirectMessage);
-    const workspaceRepository = this.connection.getRepository<Workspace>(
-      Workspace
-    );
+    const directMessageRepository =
+      this.connection.getRepository<DirectMessage>(DirectMessage);
+    const workspaceRepository =
+      this.connection.getRepository<Workspace>(Workspace);
     const redisService = new RedisService(this.redisClient);
 
     this.app = new App(

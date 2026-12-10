@@ -36,9 +36,7 @@ class MessageController implements Controller {
     this.redisService = redisService;
     this.router = express.Router();
     this.schema = Joi.object({
-      content: Joi.string()
-        .trim()
-        .required(),
+      content: Joi.string().trim().required(),
       user: Joi.number().required(),
       channel: Joi.number().required(),
     });

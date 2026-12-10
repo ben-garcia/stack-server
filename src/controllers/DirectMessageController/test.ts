@@ -212,10 +212,8 @@ describe('DirectMessageController', () => {
 
   describe('createDirectMessage', () => {
     it('should call userService.getById, directMessageService.create, messageService.create, redisService.deleteKey when user is found in db', async () => {
-      const {
-        user: directMessageUserId,
-        workspaceId,
-      } = mockRequest.body.message;
+      const { user: directMessageUserId, workspaceId } =
+        mockRequest.body.message;
       const { userId, username } = mockRequest.session;
       const mockUser = 242555;
       const mockReq = { ...mockRequest };

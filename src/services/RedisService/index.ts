@@ -8,11 +8,7 @@ interface Teammate {
 }
 
 type Entity =
-  | Channel[]
-  | DirectMessage[]
-  | Message[]
-  | Teammate[]
-  | Workspace[];
+  Channel[] | DirectMessage[] | Message[] | Teammate[] | Workspace[];
 
 class RedisService {
   private redisClient: Redis;

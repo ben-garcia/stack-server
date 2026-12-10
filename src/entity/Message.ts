@@ -16,16 +16,10 @@ class Message extends BaseEntity {
   @PrimaryGeneratedColumn()
   id: number;
 
-  @ManyToOne(
-    () => User,
-    user => user.messages
-  )
+  @ManyToOne(() => User, user => user.messages)
   user: User;
 
-  @ManyToOne(
-    () => Channel,
-    channel => channel.messages
-  )
+  @ManyToOne(() => Channel, channel => channel.messages)
   channel: Channel;
 
   @Column('varchar')

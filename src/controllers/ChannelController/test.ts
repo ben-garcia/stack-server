@@ -414,9 +414,10 @@ describe('ChannelController', () => {
       } catch (e) {}
 
       expect(channelController.channelService.update).toHaveBeenCalledTimes(1);
-      expect(
-        channelController.channelService.update
-      ).toHaveBeenCalledWith(channelId, { topic });
+      expect(channelController.channelService.update).toHaveBeenCalledWith(
+        channelId,
+        { topic }
+      );
 
       expect(channelController.redisService.deleteKey).toHaveBeenCalledTimes(1);
       expect(channelController.redisService.deleteKey).toHaveBeenCalledWith(
@@ -444,9 +445,10 @@ describe('ChannelController', () => {
       } catch (e) {}
 
       expect(channelController.channelService.update).toHaveBeenCalledTimes(1);
-      expect(
-        channelController.channelService.update
-      ).toHaveBeenCalledWith(channelId, { description });
+      expect(channelController.channelService.update).toHaveBeenCalledWith(
+        channelId,
+        { description }
+      );
 
       expect(channelController.redisService.deleteKey).toHaveBeenCalledTimes(1);
       expect(channelController.redisService.deleteKey).toHaveBeenCalledWith(

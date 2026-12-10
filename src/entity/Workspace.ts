@@ -17,22 +17,13 @@ class Workspace extends BaseEntity {
   @PrimaryGeneratedColumn()
   id: number;
 
-  @ManyToMany(
-    () => User,
-    user => user.workspaces
-  )
+  @ManyToMany(() => User, user => user.workspaces)
   teammates: User[];
 
-  @ManyToOne(
-    () => User,
-    user => user.id
-  )
+  @ManyToOne(() => User, user => user.id)
   owner: User;
 
-  @OneToMany(
-    () => Channel,
-    channel => channel.workspace
-  )
+  @OneToMany(() => Channel, channel => channel.workspace)
   channels: Channel[];
 
   @Column({ type: 'varchar', length: 100 })

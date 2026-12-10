@@ -35,12 +35,8 @@ class ChannelController implements Controller {
     this.redisService = redisService;
     this.router = express.Router();
     this.schema = Joi.object({
-      name: Joi.string()
-        .trim()
-        .required(),
-      description: Joi.string()
-        .trim()
-        .required(),
+      name: Joi.string().trim().required(),
+      description: Joi.string().trim().required(),
       private: Joi.boolean().required(),
       workspace: Joi.number().required(),
       members: Joi.array(),

@@ -1,7 +1,6 @@
 # TODO
 
 - ## [x] Development Environment
-
   - [x] Typescript
     - [x] tsconfig.json
   - [x] ESLint
@@ -15,7 +14,6 @@
     - [x] should pass testing and linting
 
 - ## [ ] Setup
-
   - [x] Express
 
     - [x] ts-node
@@ -48,7 +46,6 @@
   ![](erd.png)
 
 * ## [ ] Controllers
-
   - [ ] Authentication
 
     - [x] /auth/register POST

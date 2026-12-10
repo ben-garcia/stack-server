@@ -1,4 +1,3 @@
-// eslint-disable-next-line import/no-extraneous-dependencies
 import request from 'supertest';
 
 import { Channel, User, Workspace } from '../entity';
@@ -121,11 +120,10 @@ describe('Channel Routes', () => {
           topic: '',
         },
       };
-      const [
-        receivedChannel,
-      ] = testUtils.setupEntitiesForComparison('channels:dates', [
-        res.body.channel,
-      ]);
+      const [receivedChannel] = testUtils.setupEntitiesForComparison(
+        'channels:dates',
+        [res.body.channel]
+      );
       const response = { ...res.body, channel: receivedChannel };
 
       expect(response).toEqual(expected);
@@ -393,13 +391,10 @@ describe('Channel Routes', () => {
         .expect('Content-Type', /json/)
         .expect(200);
 
-      const [
-        channelOne,
-        channelTwo,
-      ] = testUtils.setupEntitiesForComparison('channels:members', [
-        channel1InDB,
-        channel2InDB,
-      ]);
+      const [channelOne, channelTwo] = testUtils.setupEntitiesForComparison(
+        'channels:members',
+        [channel1InDB, channel2InDB]
+      );
 
       const expected = {
         channels: [

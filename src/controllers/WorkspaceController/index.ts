@@ -27,9 +27,7 @@ class WorkspaceController implements Controller {
     this.redisService = redisService;
     this.router = express.Router();
     this.schema = Joi.object({
-      name: Joi.string()
-        .trim()
-        .required(),
+      name: Joi.string().trim().required(),
       owner: Joi.number(),
     });
     this.userService = userService;

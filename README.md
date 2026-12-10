@@ -1,4 +1,5 @@
 # Stack
+
 > React/Redux on the client and Node/Express/PostgreSQL API on the server.
 
 This repo will hold the front-end code for stack which is a minuature slack clone using React/Redux in Typescript.
@@ -29,6 +30,7 @@ This repo will hold the front-end code for stack which is a minuature slack clon
 - [Cypress](https://www.cypress.io)
 
 ## Install Locally
+
 > create databases with `createdb stack_development` and `createdb stack_test`
 
 1. clone client repo with

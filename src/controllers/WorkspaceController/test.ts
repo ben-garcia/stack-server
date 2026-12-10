@@ -112,11 +112,10 @@ describe('WorkspaceController', () => {
       const { userId, username } = mockRequest.session;
 
       expect(workspaceController.redisService.saveKey).toHaveBeenCalledTimes(1);
-      expect(
-        workspaceController.redisService.saveKey
-      ).toHaveBeenCalledWith(`user:${userId}-${username}:workspaces`, [
-        { id: 1 },
-      ]);
+      expect(workspaceController.redisService.saveKey).toHaveBeenCalledWith(
+        `user:${userId}-${username}:workspaces`,
+        [{ id: 1 }]
+      );
     });
   });
 
@@ -173,11 +172,10 @@ describe('WorkspaceController', () => {
       const { userId, username } = mockRequest.session;
 
       expect(workspaceController.redisService.saveKey).toHaveBeenCalledTimes(1);
-      expect(
-        workspaceController.redisService.saveKey
-      ).toHaveBeenCalledWith(`user:${userId}-${username}:teammates`, [
-        teammate,
-      ]);
+      expect(workspaceController.redisService.saveKey).toHaveBeenCalledWith(
+        `user:${userId}-${username}:teammates`,
+        [teammate]
+      );
     });
   });
 

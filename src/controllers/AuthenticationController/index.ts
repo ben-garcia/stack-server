@@ -17,11 +17,7 @@ class AuthenticationController implements Controller {
     this.router = express.Router();
     this.userService = userService;
     this.schema = Joi.object({
-      username: Joi.string()
-        .trim()
-        .alphanum()
-        .min(6)
-        .required(),
+      username: Joi.string().trim().alphanum().min(6).required(),
       password: Joi.string()
         .trim()
         .pattern(/^[a-zA-Z0-9]{6,50}$/),
@@ -81,7 +77,7 @@ class AuthenticationController implements Controller {
         detail?: string;
       };
       // eslint-disable-next-line no-console
-      // console.log('error in registerUser: ', e);
+      console.log('error in registerUser: ', e);
       if (e.details) {
         res.status(400).json({ error: e.details[0].message });
       } else if (e.detail) {
@@ -125,6 +121,7 @@ class AuthenticationController implements Controller {
           // Explicitly wait for Redis to finish saving the session data
           req.session.save(err => {
             if (err) {
+              // eslint-disable-next-line no-console
               console.error('Session save error:', err);
               return res.status(500).json({ error: 'Session save failed' });
             }

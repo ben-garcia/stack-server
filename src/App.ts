@@ -38,8 +38,14 @@ class App {
 
   private initializeSocketIO(): void {
     this.io = socketio(this.server, {
-      origins: ((origin: string, callback: (err: Error | null, success: boolean) => void) => {
-        if (origin === process.env.CLIENT_URL || origin === 'http://localhost:3000') {
+      origins: ((
+        origin: string,
+        callback: (err: Error | null, success: boolean) => void
+      ) => {
+        if (
+          origin === process.env.CLIENT_URL ||
+          origin === 'http://localhost:3000'
+        ) {
           callback(null, true);
         } else {
           callback(new Error('Not allowed by CORS'), false);

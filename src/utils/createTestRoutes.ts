@@ -11,37 +11,39 @@ import { AppDataSource } from './createTypeormConnection';
  */
 const addTestRoutes = (app: Application) => {
   app.post('/tests/channels', async (req: Request, res: Response) => {
-    const channel = await (AppDataSource.getRepository<Channel>(Channel).create(
-      req.body
-    ) as any).save();
+    const channel = await (
+      AppDataSource.getRepository<Channel>(Channel).create(req.body) as any
+    ).save();
     res.json(channel);
   });
 
   app.post('/tests/direct-messages', async (req: Request, res: Response) => {
-    const directMessage = await (AppDataSource.getRepository<DirectMessage>(
-      DirectMessage
-    ).create(req.body) as any).save();
+    const directMessage = await (
+      AppDataSource.getRepository<DirectMessage>(DirectMessage).create(
+        req.body
+      ) as any
+    ).save();
     res.json(directMessage);
   });
 
   app.post('/tests/messages', async (req: Request, res: Response) => {
-    const message = await (AppDataSource.getRepository<Message>(Message).create(
-      req.body
-    ) as any).save();
+    const message = await (
+      AppDataSource.getRepository<Message>(Message).create(req.body) as any
+    ).save();
     res.json(message);
   });
 
   app.post('/tests/users', async (req: Request, res: Response) => {
-    const user = await (AppDataSource.getRepository<User>(User).create(
-      req.body
-    ) as any).save();
+    const user = await (
+      AppDataSource.getRepository<User>(User).create(req.body) as any
+    ).save();
     res.json(user);
   });
 
   app.post('/tests/workspaces', async (req: Request, res: Response) => {
-    const workspace = await (AppDataSource.getRepository<Workspace>(
-      Workspace
-    ).create(req.body) as any).save();
+    const workspace = await (
+      AppDataSource.getRepository<Workspace>(Workspace).create(req.body) as any
+    ).save();
     res.json(workspace);
   });
 

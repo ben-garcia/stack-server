@@ -1,4 +1,3 @@
-// eslint-disable-next-line import/no-extraneous-dependencies
 import request from 'supertest';
 import { DirectMessage, User, Workspace } from '../entity';
 import { fakeUser } from './fixtures';
@@ -170,10 +169,10 @@ describe('DirectMessage Routes', () => {
         .getRepository<DirectMessage>(DirectMessage)
         .save(message2);
 
-      const [
-        messageInDB,
-        message2InDB,
-      ] = testUtils.setupEntitiesForComparison('messages', [message, message2]);
+      const [messageInDB, message2InDB] = testUtils.setupEntitiesForComparison(
+        'messages',
+        [message, message2]
+      );
 
       (messageInDB as any).user = { username: userInDB.username };
       (message2InDB as any).user = { username: otherUserInDB.username };

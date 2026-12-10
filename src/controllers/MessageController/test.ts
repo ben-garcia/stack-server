@@ -156,10 +156,8 @@ describe('MessageController', () => {
 
   describe('createMessage', () => {
     it('should call channelService.getById, userService.getById, messageService.create, redisService.deleteKey when sucessfull channel and user query', async () => {
-      const {
-        channel: channelId,
-        user: messageUserId,
-      } = mockRequest.body.message;
+      const { channel: channelId, user: messageUserId } =
+        mockRequest.body.message;
       const { userId, username } = mockRequest.session;
       const mockChannel = { id: 62621 };
       const mockUser = { id: 114167 };
@@ -211,10 +209,8 @@ describe('MessageController', () => {
     });
 
     it('should call channelService.getById, userService.getById when query fails to find the channel in db', async () => {
-      const {
-        channel: channelId,
-        user: messageUserId,
-      } = mockRequest.body.message;
+      const { channel: channelId, user: messageUserId } =
+        mockRequest.body.message;
       const mockUser = { id: 114167 };
 
       messageController.userService.getById = jest
@@ -243,10 +239,8 @@ describe('MessageController', () => {
     });
 
     it('should call channelService.getById, userService.getById when query fails to find the user in db', async () => {
-      const {
-        channel: channelId,
-        user: messageUserId,
-      } = mockRequest.body.message;
+      const { channel: channelId, user: messageUserId } =
+        mockRequest.body.message;
       const mockChannel = { id: 62621 };
 
       messageController.channelService.getById = jest

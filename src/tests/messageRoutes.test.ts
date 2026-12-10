@@ -1,4 +1,3 @@
-// eslint-disable-next-line import/no-extraneous-dependencies
 import request from 'supertest';
 
 import { Channel, Message, User, Workspace } from '../entity';
@@ -175,10 +174,10 @@ describe('Message Routes', () => {
         .getRepository<Message>(Message)
         .save(message2);
 
-      const [
-        messageInDB,
-        message2InDB,
-      ] = testUtils.setupEntitiesForComparison('messages', [message, message2]);
+      const [messageInDB, message2InDB] = testUtils.setupEntitiesForComparison(
+        'messages',
+        [message, message2]
+      );
 
       (messageInDB as any).user = { username: userInDB.username };
       (message2InDB as any).user = { username: userInDB.username };

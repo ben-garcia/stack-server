@@ -28,10 +28,7 @@ class User extends BaseEntity {
   @Column('varchar')
   password: string;
 
-  @ManyToMany(
-    () => Workspace,
-    workspace => workspace.teammates
-  )
+  @ManyToMany(() => Workspace, workspace => workspace.teammates)
   @JoinTable({
     name: 'user_workspaces',
     joinColumn: {
@@ -45,22 +42,13 @@ class User extends BaseEntity {
   })
   workspaces: Workspace[];
 
-  @OneToMany(
-    () => Message,
-    message => message.user
-  )
+  @OneToMany(() => Message, message => message.user)
   messages: Message[];
 
-  @OneToMany(
-    () => DirectMessage,
-    directMessage => directMessage.user
-  )
+  @OneToMany(() => DirectMessage, directMessage => directMessage.user)
   directMessages: DirectMessage[];
 
-  @ManyToMany(
-    () => Channel,
-    channel => channel.members
-  )
+  @ManyToMany(() => Channel, channel => channel.members)
   channels: Channel[];
 
   @CreateDateColumn()

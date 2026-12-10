@@ -1,4 +1,3 @@
-// eslint-disable-next-line import/no-extraneous-dependencies
 import request from 'supertest';
 import { User, Workspace } from '../entity';
 import { fakeUser } from './fixtures';
@@ -149,13 +148,10 @@ describe('Workspace Routes', () => {
         .create(userTwo)
         .save();
 
-      const [
-        userOneInDB,
-        userTwoInDB,
-      ] = testUtils.setupEntitiesForComparison('users', [
-        userOne as User,
-        userTwo as User,
-      ]);
+      const [userOneInDB, userTwoInDB] = testUtils.setupEntitiesForComparison(
+        'users',
+        [userOne as User, userTwo as User]
+      );
 
       // save a workspace to the db
       const workspaceToSave = testUtils
@@ -282,13 +278,10 @@ describe('Workspace Routes', () => {
         .save();
 
       // format the user objects as the objects returned from the server
-      const [
-        userOne1InDB,
-        userTwo2InDB,
-      ] = testUtils.setupEntitiesForComparison('users', [
-        userOne1 as User,
-        userTwo2 as User,
-      ]);
+      const [userOne1InDB, userTwo2InDB] = testUtils.setupEntitiesForComparison(
+        'users',
+        [userOne1 as User, userTwo2 as User]
+      );
 
       // save a workspace to the db
       const workspaceToSave = testUtils

@@ -18,22 +18,13 @@ class Channel extends BaseEntity {
   @PrimaryGeneratedColumn()
   id: number;
 
-  @ManyToOne(
-    () => Workspace,
-    workspace => workspace.channels
-  )
+  @ManyToOne(() => Workspace, workspace => workspace.channels)
   workspace: Workspace;
 
-  @OneToMany(
-    () => Message,
-    message => message.channel
-  )
+  @OneToMany(() => Message, message => message.channel)
   messages: Message[];
 
-  @ManyToMany(
-    () => User,
-    user => user.channels
-  )
+  @ManyToMany(() => User, user => user.channels)
   @JoinTable({
     name: 'channel_members',
     joinColumn: {

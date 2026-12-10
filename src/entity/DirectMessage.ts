@@ -15,10 +15,7 @@ class DirectMessage extends BaseEntity {
   @PrimaryGeneratedColumn()
   id: number;
 
-  @ManyToOne(
-    () => User,
-    user => user.messages
-  )
+  @ManyToOne(() => User, user => user.messages)
   user: User;
 
   @Column()
