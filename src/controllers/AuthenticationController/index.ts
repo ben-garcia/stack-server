@@ -77,7 +77,7 @@ class AuthenticationController implements Controller {
         detail?: string;
       };
       // eslint-disable-next-line no-console
-      console.log('error in registerUser: ', e);
+      // console.log('error in registerUser: ', e);
       if (e.details) {
         res.status(400).json({ error: e.details[0].message });
       } else if (e.detail) {
@@ -110,6 +110,7 @@ class AuthenticationController implements Controller {
           res.status(404).json({
             error: 'There is no user with that email/password combination',
           });
+          return; // exit early
         }
 
         if (user && match) {
