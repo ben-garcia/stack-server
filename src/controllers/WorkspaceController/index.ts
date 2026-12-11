@@ -174,12 +174,12 @@ class WorkspaceController implements Controller {
       );
 
       // get the usernames passed in the request body
-      let usernames = Object.values(req.body);
+      let usernames = req.body as string[];
       let user: User | null;
 
       // prevent adding a test account as a teammate
       usernames = usernames.filter(
-        u => u !== 'stackguest' && u !== 'stacktestuser'
+        (u: string) => u !== 'stackguest' && u !== 'stacktestuser'
       );
 
       if (usernames.length > 0) {
@@ -204,7 +204,7 @@ class WorkspaceController implements Controller {
             // ONLY invalid usernames
             if (invalidUsernames.length > 0 && teammates.length === 0) {
               res.status(400).json({
-                message: 'Username/s not in the db',
+                message: 'Username/s not found.',
                 invalidUsernames,
               });
             } else if (
