@@ -30,7 +30,7 @@ class DirectMessageService {
   ): Promise<DirectMessage[]> {
     return this.directMessageRepository.find({
       order: { createdAt: 'ASC' },
-      relations: ['user'],
+      relations: { user: true },
       where: [
         { user: { id: teammateId }, workspaceId },
         { user: { id: userId }, workspaceId },

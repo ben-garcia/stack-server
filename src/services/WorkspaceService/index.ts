@@ -31,7 +31,7 @@ class WorkspaceService {
   async getWorkspaceById(workspaceId: number): Promise<Workspace | null> {
     return this.workspaceRepository.findOne({
       where: { id: workspaceId },
-      relations: ['teammates'],
+      relations: { teammates: true },
     });
   }
 

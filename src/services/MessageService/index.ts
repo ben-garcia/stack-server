@@ -43,7 +43,7 @@ class MessageService {
   async getAllByChannelId(channelId: number): Promise<Message[]> {
     return this.messageRepository.find({
       where: { channel: { id: channelId } },
-      relations: ['user'],
+      relations: { user: true },
       order: { createdAt: 'ASC' },
     });
   }

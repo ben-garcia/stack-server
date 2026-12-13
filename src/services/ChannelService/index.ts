@@ -55,7 +55,9 @@ class ChannelService {
   async getMembersByChannelId(channelId: number): Promise<Channel | null> {
     return this.channelRepository.findOne({
       where: { id: channelId },
-      relations: ['members'],
+      relations: {
+        members: true,
+      },
     });
   }
 
