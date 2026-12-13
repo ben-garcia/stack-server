@@ -41,13 +41,12 @@ function createRedisInstance(): Redis {
   if (process.env.NODE_ENV !== 'test') {
     instance.on('ready', () => {
       const port = instance.options.port ?? 6379;
-      // eslint-disable-next-line no-console
+
       console.log(`Redis connection established on port ${port}.`);
     });
   }
 
   instance.on('error', err => {
-    // eslint-disable-next-line no-console
     console.log('Redis connection error: ', err);
   });
 
@@ -97,13 +96,11 @@ export default function checkRedis(
   redisClient.exists(redisKey, (err, result) => {
     // check for an error
     if (err) {
-      // eslint-disable-next-line
       console.log('err inside client.exists: ', err);
     }
     if (result && !params) {
       redisClient.get(redisKey, (error, resource) => {
         if (error) {
-          // eslint-disable-next-line
           console.log('err inside client.get: ', error);
         }
         // when the resource exists in Redis then

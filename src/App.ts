@@ -69,7 +69,6 @@ class App {
           // this room will be used to emit when a user connects/disconnects
           socket.join(workspaceName, (err: any) => {
             if (err) {
-              // eslint-disable-next-line
               console.log(`couldn't join room ${workspaceName}: `, err);
             }
             // keep track of the usernames that belong to the same room
@@ -102,7 +101,6 @@ class App {
           // a way to communicate with a single teammate
           socket.join(channelName, (err: any) => {
             if (err) {
-              // eslint-disable-next-line
               console.log(`couldn't join room ${channelName}: `, err);
             }
           });
@@ -152,7 +150,6 @@ class App {
     this.initializeSocketIO();
 
     this.server.listen(port, () => {
-      // eslint-disable-next-line no-console
       console.log(`App is listening on port ${port}.`);
     });
   }

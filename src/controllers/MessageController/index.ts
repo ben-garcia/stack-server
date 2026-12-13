@@ -67,15 +67,14 @@ class MessageController implements Controller {
 
       // quick fix, there should be a better way to do this in typeorm
       messages.forEach((m: Message) => {
-        // eslint-disable-next-line
         delete (m as any).user.password;
-        // eslint-disable-next-line
+
         delete (m as any).user.id;
-        // eslint-disable-next-line
+
         delete (m as any).user.email;
-        // eslint-disable-next-line
+
         delete (m as any).user.createdAt;
-        // eslint-disable-next-line
+
         delete (m as any).user.updatedAt;
       });
 
@@ -91,7 +90,6 @@ class MessageController implements Controller {
       // send messages to the client
       res.status(200).json({ messages });
     } catch (e) {
-      // eslint-disable-next-line
       console.log('getChannelMessages Error: ', e);
       // send error
       res.json({ error: e });
@@ -136,7 +134,6 @@ class MessageController implements Controller {
         });
       }
     } catch (e) {
-      // eslint-disable-next-line
       console.log('createMessage Error: ', e);
       res.status(409).json({ error: e });
     }

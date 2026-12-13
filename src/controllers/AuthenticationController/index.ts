@@ -76,7 +76,7 @@ class AuthenticationController implements Controller {
         details?: Array<{ message: string }>;
         detail?: string;
       };
-      // eslint-disable-next-line no-console
+
       // console.log('error in registerUser: ', e);
       if (e.details) {
         res.status(400).json({ error: e.details[0].message });
@@ -122,7 +122,6 @@ class AuthenticationController implements Controller {
           // Explicitly wait for Redis to finish saving the session data
           req.session.save(err => {
             if (err) {
-              // eslint-disable-next-line no-console
               console.error('Session save error:', err);
               return res.status(500).json({ error: 'Session save failed' });
             }
@@ -136,7 +135,7 @@ class AuthenticationController implements Controller {
       }
     } catch (e) {
       // getting error when running unit test
-      // eslint-disable-next-line
+
       res
         .status(409)
         .json({ error: 'No user with that email/password combination' });
@@ -147,7 +146,6 @@ class AuthenticationController implements Controller {
     const { username } = req.session as any;
     req.session!.destroy(err => {
       if (err) {
-        // eslint-disable-next-line
         console.log('err in logoutUser: ', err);
       } else {
         res

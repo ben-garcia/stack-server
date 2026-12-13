@@ -97,7 +97,6 @@ class WorkspaceController implements Controller {
       );
       const teammates: { id: number; username: string }[] = [];
 
-      /* eslint-disable no-unused-expressions */
       workspace?.teammates.forEach(m => {
         teammates.push({ id: m.id, username: m.username });
       });

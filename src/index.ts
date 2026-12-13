@@ -26,10 +26,9 @@ import {
 (async () => {
   try {
     await createTypeormConnection(); //
-    // eslint-disable-next-line no-console
+
     console.log('Database connection established.');
   } catch (error) {
-    // eslint-disable-next-line no-console
     console.log('Error while connecting to the database: ', error);
   }
 

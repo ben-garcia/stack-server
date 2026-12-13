@@ -73,15 +73,14 @@ class DirectMessageController implements Controller {
 
         // quick fix, there should be a better way to do this in typeorm
         directMessages.forEach((m: DirectMessage) => {
-          // eslint-disable-next-line
           delete (m as any).user.password;
-          // eslint-disable-next-line
+
           delete (m as any).user.id;
-          // eslint-disable-next-line
+
           delete (m as any).user.email;
-          // eslint-disable-next-line
+
           delete (m as any).user.createdAt;
-          // eslint-disable-next-line
+
           delete (m as any).user.updatedAt;
         });
 
@@ -99,7 +98,6 @@ class DirectMessageController implements Controller {
         res.status(404).json({ message: 'Error' });
       }
     } catch (e) {
-      // eslint-disable-next-line
       console.log('getUserDirectMessage Error: ', e);
       // send error
       res.json({ error: e });
@@ -140,7 +138,6 @@ class DirectMessageController implements Controller {
         });
       }
     } catch (e) {
-      // eslint-disable-next-line
       console.log('createDirectMessage Error: ', e);
       res.status(409).json({ error: e });
     }

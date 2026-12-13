@@ -63,7 +63,6 @@ class User extends BaseEntity {
       const hashedPassword = await bcrypt.hash(this.password, 12);
       this.password = hashedPassword;
     } catch (e) {
-      // eslint-disable-next-line no-console
       console.log('failed to hash password before inserting into db: ', e);
     }
   };

@@ -110,15 +110,14 @@ class ChannelController implements Controller {
       const channel = await this.channelService.getMembersByChannelId(
         Number(channelId)
       );
-      // eslint-disable-next-line
+
       channel?.members.forEach((m: User) => {
-        // eslint-disable-next-line
         delete (m as { createdAt?: Date }).createdAt;
-        // eslint-disable-next-line
+
         delete (m as { email?: string }).email;
-        // eslint-disable-next-line
+
         delete (m as { password?: string }).password;
-        // eslint-disable-next-line
+
         delete (m as { updatedAt?: Date }).updatedAt;
       });
 
@@ -135,7 +134,6 @@ class ChannelController implements Controller {
       // send members to the client
       res.status(200).json({ members: channel?.members });
     } catch (e) {
-      // eslint-disable-next-line
       console.log('getChannelMembers Error: ', e);
       // send error
       res.json({ error: e });
@@ -191,9 +189,8 @@ class ChannelController implements Controller {
 
         if (channel.members) {
           channel.members.forEach((innerUser: User) => {
-            // eslint-disable-next-line no-param-reassign
             delete (innerUser as { hashPassword?: any }).hashPassword;
-            // eslint-disable-next-line no-param-reassign
+
             delete (innerUser as { password?: string }).password;
           });
         }
@@ -209,7 +206,6 @@ class ChannelController implements Controller {
           .json({ message: 'Channel Created', channel: channelResponse });
       }
     } catch (e) {
-      // eslint-disable-next-line
       console.log('createChannel Error: ', e);
       res.status(409).json({ error: e });
     }
@@ -264,7 +260,6 @@ class ChannelController implements Controller {
       // which will cause the server to qeury the db for the updated list
       this.redisService.deleteKey(`user:${userId}-${username}:channels`);
     } catch (e) {
-      // eslint-disable-next-line
       console.log('ChannelController updateChannel error: ', e);
       res.status(409).json({ error: e });
     }
