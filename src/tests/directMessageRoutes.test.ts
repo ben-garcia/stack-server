@@ -45,7 +45,6 @@ describe('DirectMessage Routes', () => {
       .send(fakeUser.base)
       .set('Accept', 'application/json');
 
-    // eslint-disable-next-line prefer-destructuring
     sessionCookie = response.header['set-cookie'][0];
   });
 

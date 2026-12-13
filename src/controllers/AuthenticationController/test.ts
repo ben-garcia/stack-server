@@ -45,8 +45,6 @@ describe('AuthenticationController', () => {
           mockRequest as any,
           mockResponse as any
         );
-
-        // eslint-disable-next-line no-empty
       } catch (e) {}
 
       expect(
@@ -89,8 +87,6 @@ describe('AuthenticationController', () => {
           mockRequest as any,
           mockResponse as any
         );
-
-        // eslint-disable-next-line no-empty
       } catch (e) {}
 
       expect(

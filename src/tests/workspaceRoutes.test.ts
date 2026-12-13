@@ -26,7 +26,6 @@ describe('Workspace Routes', () => {
       .send(fakeUser.base)
       .set('Accept', 'application/json');
 
-    // eslint-disable-next-line prefer-destructuring
     sessionCookie = response.header['set-cookie'][0];
   });
 
@@ -208,7 +207,7 @@ describe('Workspace Routes', () => {
         .expect('Content-Type', /json/)
         .expect(400);
       const expected = {
-        message: 'Username/s not in the db',
+        message: 'Username/s not found.',
         invalidUsernames: teammatesToAdd,
       };
 

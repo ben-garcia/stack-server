@@ -111,7 +111,6 @@ describe('DirectMessageController', () => {
           mockRequest as any,
           mockResponse as any
         );
-        // eslint-disable-next-line no-empty
       } catch (e) {}
 
       expect(directMessageController.userService.getById).toHaveBeenCalledTimes(
@@ -157,7 +156,6 @@ describe('DirectMessageController', () => {
           mockRequest as any,
           mockResponse as any
         );
-        // eslint-disable-next-line no-empty
       } catch (e) {}
 
       expect(directMessageController.userService.getById).toHaveBeenCalledTimes(
@@ -189,7 +187,6 @@ describe('DirectMessageController', () => {
           mockRequest as any,
           mockResponse as any
         );
-        // eslint-disable-next-line no-empty
       } catch (e) {}
 
       expect(directMessageController.userService.getById).toHaveBeenCalledTimes(
@@ -241,7 +238,6 @@ describe('DirectMessageController', () => {
           mockReq as any,
           mockResponse as any
         );
-        // eslint-disable-next-line no-empty
       } catch (e) {}
 
       expect(directMessageController.userService.getById).toHaveBeenCalledTimes(
@@ -278,7 +274,6 @@ describe('DirectMessageController', () => {
           mockRequest as any,
           mockResponse as any
         );
-        // eslint-disable-next-line no-empty
       } catch (e) {}
 
       expect(directMessageController.userService.getById).toHaveBeenCalledTimes(

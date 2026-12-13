@@ -21,7 +21,7 @@ describe('MessageService', () => {
     it('should call findOne method from the model', () => {
       const params = {
         order: { createdAt: 'ASC' },
-        relations: ['user'],
+        relations: { user: true },
         where: { channel: { id: 1 } },
       };
 

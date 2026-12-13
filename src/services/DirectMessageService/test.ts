@@ -21,7 +21,7 @@ describe('DirectMessageService', () => {
     it('should call find method from the model', () => {
       const params = {
         order: { createdAt: 'ASC' },
-        relations: ['user'],
+        relations: { user: true },
         where: [
           { user: { id: 1 }, workspaceId: 2 },
           { user: { id: 3 }, workspaceId: 2 },

@@ -111,7 +111,6 @@ describe('MessageController', () => {
           mockRequest as any,
           mockResponse as any
         );
-        // eslint-disable-next-line no-empty
       } catch (e) {}
 
       expect(
@@ -140,7 +139,6 @@ describe('MessageController', () => {
           mockRequest as any,
           mockResponse as any
         );
-        // eslint-disable-next-line no-empty
       } catch (e) {}
 
       expect(
@@ -184,7 +182,6 @@ describe('MessageController', () => {
           mockRequest as any,
           mockResponse as any
         );
-        // eslint-disable-next-line no-empty
       } catch (e) {}
 
       expect(messageController.channelService.getById).toHaveBeenCalledTimes(1);
@@ -222,7 +219,6 @@ describe('MessageController', () => {
           mockRequest as any,
           mockResponse as any
         );
-        // eslint-disable-next-line no-empty
       } catch (e) {}
 
       expect(messageController.channelService.getById).toHaveBeenCalledTimes(1);
@@ -252,7 +248,6 @@ describe('MessageController', () => {
           mockRequest as any,
           mockResponse as any
         );
-        // eslint-disable-next-line no-empty
       } catch (e) {}
 
       expect(messageController.channelService.getById).toHaveBeenCalledTimes(1);

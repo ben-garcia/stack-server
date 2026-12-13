@@ -92,7 +92,6 @@ describe('ChannelController', () => {
           mockRequest as any,
           mockResponse as any
         );
-        // eslint-disable-next-line no-empty
       } catch (e) {}
 
       expect(
@@ -118,7 +117,6 @@ describe('ChannelController', () => {
           mockRequest as any,
           mockResponse as any
         );
-        // eslint-disable-next-line no-empty
       } catch (e) {}
 
       expect(
@@ -153,7 +151,6 @@ describe('ChannelController', () => {
           mockRequest as any,
           mockResponse as any
         );
-        // eslint-disable-next-line no-empty
       } catch (e) {}
 
       expect(
@@ -187,7 +184,6 @@ describe('ChannelController', () => {
           mockRequest as any,
           mockResponse as any
         );
-        // eslint-disable-next-line no-empty
       } catch (e) {}
 
       expect(
@@ -238,7 +234,6 @@ describe('ChannelController', () => {
           mockRequest as any,
           mockResponse as any
         );
-        // eslint-disable-next-line no-empty
       } catch (e) {}
 
       expect(channelController.userService.getById).toHaveBeenCalledTimes(1);
@@ -307,7 +302,6 @@ describe('ChannelController', () => {
           mockReq as any,
           mockResponse as any
         );
-        // eslint-disable-next-line no-empty
       } catch (e) {}
 
       expect(channelController.userService.getById).toHaveBeenCalledTimes(1);
@@ -363,7 +357,6 @@ describe('ChannelController', () => {
           mockRequest as any,
           mockResponse as any
         );
-        // eslint-disable-next-line no-empty
       } catch (e) {}
 
       expect(channelController.userService.getByUsername).toHaveBeenCalledTimes(
@@ -410,7 +403,6 @@ describe('ChannelController', () => {
           mockReq as any,
           mockResponse as any
         );
-        // eslint-disable-next-line no-empty
       } catch (e) {}
 
       expect(channelController.channelService.update).toHaveBeenCalledTimes(1);
@@ -441,7 +433,6 @@ describe('ChannelController', () => {
           mockReq as any,
           mockResponse as any
         );
-        // eslint-disable-next-line no-empty
       } catch (e) {}
 
       expect(channelController.channelService.update).toHaveBeenCalledTimes(1);

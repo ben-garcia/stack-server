@@ -70,8 +70,6 @@ describe('WorkspaceController', () => {
           mockRequest as any,
           mockResponse as any
         );
-
-        // eslint-disable-next-line no-empty
       } catch (e) {}
 
       expect(
@@ -90,7 +88,6 @@ describe('WorkspaceController', () => {
           mockRequest as any,
           mockResponse as any
         );
-        // eslint-disable-next-line no-empty
       } catch (e) {}
 
       expect(workspaceController.redisService.saveKey).toHaveBeenCalledTimes(0);
@@ -106,7 +103,6 @@ describe('WorkspaceController', () => {
           mockRequest as any,
           mockResponse as any
         );
-        // eslint-disable-next-line no-empty
       } catch (e) {}
 
       const { userId, username } = mockRequest.session;
@@ -126,7 +122,6 @@ describe('WorkspaceController', () => {
           mockRequest as any,
           mockResponse as any
         );
-        // eslint-disable-next-line no-empty
       } catch (e) {}
 
       expect(
@@ -145,7 +140,6 @@ describe('WorkspaceController', () => {
           mockRequest as any,
           mockResponse as any
         );
-        // eslint-disable-next-line no-empty
       } catch (e) {}
 
       expect(workspaceController.redisService.saveKey).toHaveBeenCalledTimes(0);
@@ -166,7 +160,6 @@ describe('WorkspaceController', () => {
           mockRequest as any,
           mockResponse as any
         );
-        // eslint-disable-next-line no-empty
       } catch (e) {}
 
       const { userId, username } = mockRequest.session;
@@ -186,7 +179,6 @@ describe('WorkspaceController', () => {
           mockRequest as any,
           mockResponse as any
         );
-        // eslint-disable-next-line no-empty
       } catch (e) {}
 
       expect(workspaceController.userService.getById).toHaveBeenCalledTimes(1);
@@ -226,7 +218,6 @@ describe('WorkspaceController', () => {
           mockRequest as any,
           mockResponse as any
         );
-        // eslint-disable-next-line no-empty
       } catch (e) {}
 
       expect(workspaceController.userService.getById).toHaveBeenCalledTimes(1);
@@ -260,7 +251,6 @@ describe('WorkspaceController', () => {
           { ...mockRequest, body: {} } as any,
           mockResponse as any
         );
-        // eslint-disable-next-line no-empty
       } catch (e) {}
 
       expect(
@@ -280,10 +270,7 @@ describe('WorkspaceController', () => {
     });
 
     it('should call workspaceService.getWorkspaceById, userService.getByUsername when there are usernames passed in req.body', async () => {
-      const users = {
-        username1: 'userone',
-        username2: 'usertwo',
-      };
+      const users = ['userone', 'usertwo'];
 
       try {
         await workspaceController.updateWorkspace(
@@ -293,7 +280,6 @@ describe('WorkspaceController', () => {
           } as any,
           mockResponse as any
         );
-        // eslint-disable-next-line no-empty
       } catch (e) {}
 
       expect(
@@ -309,10 +295,10 @@ describe('WorkspaceController', () => {
       ).toHaveBeenCalledTimes(2);
       expect(
         workspaceController.userService.getByUsername
-      ).toHaveBeenNthCalledWith(1, users.username1);
+      ).toHaveBeenNthCalledWith(1, users[0]);
       expect(
         workspaceController.userService.getByUsername
-      ).toHaveBeenNthCalledWith(2, users.username2);
+      ).toHaveBeenNthCalledWith(2, users[1]);
 
       expect(workspaceController.redisService.deleteKey).toHaveBeenCalledTimes(
         0
