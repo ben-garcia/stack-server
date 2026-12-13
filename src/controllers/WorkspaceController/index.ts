@@ -161,91 +161,86 @@ class WorkspaceController implements Controller {
     res: Response
   ): Promise<void> => {
     try {
-      const { userId, username } = req.session as any;
+      const { userId, username } = req.session as {
+        userId: string;
+        username: string;
+      };
       const { workspaceId } = req.params;
-      // list of users that have been validated
-      const teammates: User[] = [];
-      // list of users that don't exitst in the database
-      const invalidUsernames: string[] = [];
-      // // get the correct workspace from db
+
       const workspace = await this.workspaceService.getWorkspaceById(
         Number(workspaceId)
       );
 
       // get the usernames passed in the request body
       let usernames = req.body as string[];
-      let user: User | null;
 
-      // prevent adding a test account as a teammate
+      // Prevent adding test accounts as teammates.
       usernames = usernames.filter(
         (u: string) => u !== 'stackguest' && u !== 'stacktestuser'
       );
 
-      if (usernames.length > 0) {
-        usernames.forEach(async (u, i) => {
-          // query the db for the user with username
-          user = await this.userService.getByUsername(u as string);
-
-          if (user) {
-            // don't send user's password to the client
-            delete (user as any).password;
-            // valid teammate
-            teammates.push(user);
-          } else {
-            // user doesn't exits
-            invalidUsernames.push(u as string);
-          }
-
-          // when the loop reaches the last username
-          // send them to the client
-          if (i === usernames.length - 1) {
-            // when there are no usernames found in the db
-            // ONLY invalid usernames
-            if (invalidUsernames.length > 0 && teammates.length === 0) {
-              res.status(400).json({
-                message: 'Username/s not found.',
-                invalidUsernames,
-              });
-            } else if (
-              teammates.length > 0 &&
-              invalidUsernames.length === 0 &&
-              workspace
-            ) {
-              // updated the workspace
-              workspace.teammates = [...workspace.teammates, ...teammates];
-              // save to the db
-              await workspace.save();
-
-              // Having added a another teammate, delete workspaces from Redis
-              // which will cause the server to qeury the db for the updated list
-              this.redisService.deleteKey(
-                `user:${userId}-${username}:teammates`
-              );
-
-              // when there are no invalid usernames
-              // ONLY valid users in the db
-              // send the teammates that were added
-              // back to the client
-              res.status(200).json({
-                message: 'Member/s Added',
-                teammates,
-              });
-            } else {
-              // when there is a mix of both
-              if (workspace) {
-                // update workspace with the  validated usernames
-                workspace.teammates = [...workspace.teammates, ...teammates];
-                await workspace.save();
-              }
-              // send new teammates and invalid usernames to the client
-              res.status(200).json({ teammates, invalidUsernames });
-            }
-          }
-        });
-      } else {
-        // when the user tries to add a test account
+      // No valid usernames
+      if (usernames.length === 0) {
         res.status(403).json({ error: 'Cannot add a testing account' });
+        return;
       }
+
+      // Wait for every lookup to finish.
+      // Fixes race condition, the issue where response is sent without finishing username lookups,
+      // when using forEach method.
+      const results = await Promise.all(
+        // Query the database for a user that matches 'username'.
+        usernames.map(async requestedUsername => ({
+          requestedUsername,
+          user: await this.userService.getByUsername(requestedUsername),
+        }))
+      );
+
+      const teammates: User[] = [];
+      const invalidUsernames: string[] = [];
+
+      for (const { requestedUsername, user } of results) {
+        if (user) {
+          // Copy the user so deleting the password doesn't mutate the entity.
+          const teammate = { ...user } as User;
+          // Don't send user's password to the client
+          delete (teammate as any).password;
+          teammates.push(teammate);
+        } else {
+          invalidUsernames.push(requestedUsername);
+        }
+      }
+
+      // Only invalid usernames were supplied.
+      if (invalidUsernames.length > 0 && teammates.length === 0) {
+        res.status(400).json({
+          message: 'Username/s not found.',
+          invalidUsernames,
+        });
+        return;
+      }
+
+      // All usernames were valid.
+      if (teammates.length > 0 && invalidUsernames.length === 0 && workspace) {
+        workspace.teammates = [...workspace.teammates, ...teammates];
+        await workspace.save();
+
+        this.redisService.deleteKey(`user:${userId}-${username}:teammates`);
+
+        res.status(200).json({
+          message: 'Member/s Added',
+          teammates,
+        });
+        return;
+      }
+
+      if (workspace) {
+        // Update the workspace entity.
+        workspace.teammates = [...workspace.teammates, ...teammates];
+        await workspace.save();
+      }
+
+      res.status(200).json({ teammates, invalidUsernames });
     } catch (e) {
       res.status(409).json({ error: e });
     }
