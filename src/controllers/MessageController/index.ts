@@ -68,13 +68,9 @@ class MessageController implements Controller {
       // quick fix, there should be a better way to do this in typeorm
       messages.forEach((m: Message) => {
         delete (m as any).user.password;
-
         delete (m as any).user.id;
-
         delete (m as any).user.email;
-
         delete (m as any).user.createdAt;
-
         delete (m as any).user.updatedAt;
       });
 

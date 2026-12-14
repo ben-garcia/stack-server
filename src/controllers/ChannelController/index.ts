@@ -187,7 +187,6 @@ class ChannelController implements Controller {
         if (channel.members) {
           channel.members.forEach((innerUser: User) => {
             delete (innerUser as { hashPassword?: any }).hashPassword;
-
             delete (innerUser as { password?: string }).password;
           });
         }
@@ -212,25 +211,25 @@ class ChannelController implements Controller {
     try {
       const { userId, username } = req.session;
       const { channelId } = req.params;
+      const { description, members, topic } = req.body;
 
-      if (
-        req.body.members?.length > 0 &&
-        !req.body.topic &&
-        !req.body.description
-      ) {
+      if (members?.length > 0 && !topic && !description) {
         const newMembers: User[] = [];
+
+        // forEach array method runs synchronously, so, it doesn't wait for
+        // Promise to finish.
+        const results = await Promise.all(
+          members.map(async (requestedUsername: string) => ({
+            user: await this.userService.getByUsername(requestedUsername),
+          }))
+        );
 
         // loop through the members passed in the body of the request object
         // and query the db for each user and
         // add it to the array of new members
-        req.body.members.forEach(async (u: string) => {
-          const user = await this.userService.getByUsername(u);
-
-          // make sure there a user in the db
-          if (user) {
-            newMembers.push(user);
-          }
-        });
+        for (const { user } of results) {
+          if (user) newMembers.push(user);
+        }
 
         // query the db for the correct channel
         const channel = await this.channelService.getMembersByChannelId(
@@ -243,7 +242,7 @@ class ChannelController implements Controller {
         await channel!.save();
 
         res.status(200).json({ message: 'Channel members have been updated' });
-      } else if (!req.body.members) {
+      } else if (!members) {
         // update the channel's description or topic
         await this.channelService.update(Number(channelId), {
           ...req.body,
