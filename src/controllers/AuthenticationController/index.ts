@@ -116,8 +116,8 @@ class AuthenticationController implements Controller {
         if (user && match) {
           // add the user id and username to the session
           if (req.session && req.method === 'POST') {
-            (req.session as any).userId = user.id;
-            (req.session as any).username = user.username;
+            req.session.userId = user.id;
+            req.session.username = user.username;
           }
           // Explicitly wait for Redis to finish saving the session data
           req.session.save(err => {
@@ -143,7 +143,7 @@ class AuthenticationController implements Controller {
   };
 
   public logoutUser = (req: Request, res: Response): void => {
-    const { username } = req.session as any;
+    const { username } = req.session;
     req.session!.destroy(err => {
       if (err) {
         console.log('err in logoutUser: ', err);

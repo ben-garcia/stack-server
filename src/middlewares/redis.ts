@@ -87,7 +87,7 @@ export default function checkRedis(
   // requested resource
   const resourceName = req.baseUrl.split('/')[2];
   // having passed the userSession middleware
-  const { userId, username } = req.session as any;
+  const { userId, username } = req.session;
   const { params } = req;
   const redisKey = `user:${userId}-${username}:${resourceName}`;
 

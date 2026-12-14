@@ -60,7 +60,7 @@ class DirectMessageController implements Controller {
     try {
       // get the channel id and workspace id
       const { teammateId, workspaceId } = req.query;
-      const { userId, username } = req.session as any;
+      const { userId, username } = req.session;
       const user = await this.userService.getById(Number(userId));
 
       if (user) {
@@ -74,13 +74,9 @@ class DirectMessageController implements Controller {
         // quick fix, there should be a better way to do this in typeorm
         directMessages.forEach((m: DirectMessage) => {
           delete (m as any).user.password;
-
           delete (m as any).user.id;
-
           delete (m as any).user.email;
-
           delete (m as any).user.createdAt;
-
           delete (m as any).user.updatedAt;
         });
 
@@ -110,7 +106,7 @@ class DirectMessageController implements Controller {
       const validatedDirectMessage = await this.schema.validateAsync(
         req.body.message
       );
-      const { userId: sessionUserId, username } = req.session as any;
+      const { userId: sessionUserId, username } = req.session;
       const { user: userId, workspaceId } = req.body.message;
       // get the user who created the message from the db
       const user = await this.userService.getById(userId);

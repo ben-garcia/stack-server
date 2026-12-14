@@ -59,7 +59,7 @@ class MessageController implements Controller {
     try {
       // get the channel id passed in as a parameter
       const { channelId } = req.query;
-      const { userId, username } = req.session as any;
+      const { userId, username } = req.session;
       // get the correct channel from the db
       const messages = await this.messageService.getAllByChannelId(
         Number(channelId)
@@ -102,7 +102,7 @@ class MessageController implements Controller {
       const validatedMessage = await this.schema.validateAsync(
         req.body.message
       );
-      const { userId: sessionUserId, username } = req.session as any;
+      const { userId: sessionUserId, username } = req.session;
       const { channel: channelId, user: userId } = req.body.message;
       // get the channel to add the message
       const channel = await this.channelService.getById(channelId);

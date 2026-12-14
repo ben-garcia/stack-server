@@ -63,7 +63,7 @@ class WorkspaceController implements Controller {
     res: Response
   ): Promise<void> => {
     try {
-      const { userId, username } = req.session as any;
+      const { userId, username } = req.session;
       // all workspaces that a user is a member
       // which are those that the user has created or have been invited to
       const workspaces = await this.workspaceService.getUserWorkspacesById(
@@ -103,7 +103,7 @@ class WorkspaceController implements Controller {
 
       if (teammates.length > 0) {
         // having passed userSession middleware
-        const { userId, username } = req.session as any;
+        const { userId, username } = req.session;
         // save to Redis with a 1 hour expiration
         this.redisService.saveKey(
           `user:${userId}-${username}:teammates`,
@@ -129,7 +129,7 @@ class WorkspaceController implements Controller {
       const validatedWorkspace = await this.schema.validateAsync(req.body);
       const user = await this.userService.getById(validatedWorkspace.owner);
       let workspace;
-      const { userId, username } = req.session as any;
+      const { userId, username } = req.session;
 
       if (user) {
         // if no errors then add the record
@@ -161,10 +161,7 @@ class WorkspaceController implements Controller {
     res: Response
   ): Promise<void> => {
     try {
-      const { userId, username } = req.session as {
-        userId: string;
-        username: string;
-      };
+      const { userId, username } = req.session;
       const { workspaceId } = req.params;
 
       const workspace = await this.workspaceService.getWorkspaceById(

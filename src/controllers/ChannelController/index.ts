@@ -78,7 +78,7 @@ class ChannelController implements Controller {
     try {
       const { workspaceId } = req.query;
       // get session properties
-      const { userId, username } = req.session as any;
+      const { userId, username } = req.session;
       // query the dd for all channels that belong to a particular workspace
       // and that that a particular user  as a member
       const channels = await this.channelService.getChannelsByIds(
@@ -113,17 +113,14 @@ class ChannelController implements Controller {
 
       channel?.members.forEach((m: User) => {
         delete (m as { createdAt?: Date }).createdAt;
-
         delete (m as { email?: string }).email;
-
         delete (m as { password?: string }).password;
-
         delete (m as { updatedAt?: Date }).updatedAt;
       });
 
       if (channel && channel.members && channel!.members!.length > 0) {
         // having passed userSession middleware
-        const { userId, username } = req.session as any;
+        const { userId, username } = req.session;
         // save to Redis with a 1 hour expiration
         this.redisService.saveKey(
           `user:${userId}-${username}:members`,
@@ -146,7 +143,7 @@ class ChannelController implements Controller {
       const validatedChannel = await this.schema.validateAsync(
         req.body.channel
       );
-      const { userId, username } = req.session as any;
+      const { userId, username } = req.session;
       // store the users to add as members
       const members: User[] = [];
       // get the creator of the channel
@@ -213,7 +210,7 @@ class ChannelController implements Controller {
 
   public updateChannel = async (req: Request, res: Response) => {
     try {
-      const { userId, username } = req.session as any;
+      const { userId, username } = req.session;
       const { channelId } = req.params;
 
       if (
