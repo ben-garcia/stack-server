@@ -164,6 +164,10 @@ describe('Message Routes', () => {
         .getRepository<Message>(Message)
         .save(message);
 
+      // Service removes the updatedAt field. Since I am not using it, remove
+      // it from the newly created message
+      delete (message as any).updatedAt;
+
       message2 = testUtils
         .getConnection()
         .getRepository<Message>(Message)
@@ -172,6 +176,10 @@ describe('Message Routes', () => {
         .getConnection()
         .getRepository<Message>(Message)
         .save(message2);
+
+      // Service removes the updatedAt field. Since I am not using it, remove
+      // it from the newly created message
+      delete (message2 as any).updatedAt;
 
       const [messageInDB, message2InDB] = testUtils.setupEntitiesForComparison(
         'messages',

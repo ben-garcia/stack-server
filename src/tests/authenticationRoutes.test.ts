@@ -151,9 +151,9 @@ describe('Authentication Routes', () => {
         .create(fakeUser.base)
         .save();
 
-      // remove hashPassword method and password property
-      delete (userInDB as { hashPassword?: any }).hashPassword;
-      delete (userInDB as { password?: string }).password;
+      delete (userInDB as any).hashPassword;
+      delete (userInDB as any).password;
+      delete (userInDB as any).updatedAt;
 
       const response = await request(testUtils.getApp())
         .post('/api/auth/login')
@@ -168,7 +168,6 @@ describe('Authentication Routes', () => {
         user: {
           ...userInDB,
           createdAt: userInDB.createdAt.toISOString(),
-          updatedAt: userInDB.updatedAt.toISOString(),
         },
       };
 

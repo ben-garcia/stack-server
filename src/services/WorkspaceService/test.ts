@@ -9,7 +9,10 @@ describe('WorkspaceService', () => {
       query: jest.fn(),
       findOne: jest.fn(),
       create: jest.fn(),
-      save: jest.fn(),
+      save: jest.fn(() => ({
+        channels: [],
+        teammates: [],
+      })),
     };
     workspaceService = new WorkspaceService(mockModel);
   });

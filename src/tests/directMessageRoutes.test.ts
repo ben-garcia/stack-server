@@ -150,6 +150,7 @@ describe('DirectMessage Routes', () => {
         workspaceId: workspaceInDB.id,
         user: otherUserInDB.id,
       };
+
       message = testUtils
         .getConnection()
         .getRepository<DirectMessage>(DirectMessage)
@@ -159,6 +160,8 @@ describe('DirectMessage Routes', () => {
         .getRepository<DirectMessage>(DirectMessage)
         .save(message);
 
+      delete (message as any).updatedAt;
+
       message2 = testUtils
         .getConnection()
         .getRepository<DirectMessage>(DirectMessage)
@@ -167,6 +170,8 @@ describe('DirectMessage Routes', () => {
         .getConnection()
         .getRepository<DirectMessage>(DirectMessage)
         .save(message2);
+
+      delete (message2 as any).updatedAt;
 
       const [messageInDB, message2InDB] = testUtils.setupEntitiesForComparison(
         'messages',

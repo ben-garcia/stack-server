@@ -8,7 +8,10 @@ describe('DirectMessageService', () => {
     mockModel = {
       create: jest.fn(),
       find: jest.fn(),
-      save: jest.fn(),
+      save: jest.fn(() => ({
+        updatedAt: '',
+        user: { username: '' },
+      })),
     };
     directMessageService = new DirectMessageService(mockModel);
   });
@@ -20,6 +23,13 @@ describe('DirectMessageService', () => {
   describe('getByIds', () => {
     it('should call find method from the model', () => {
       const params = {
+        select: {
+          id: true,
+          content: true,
+          createdAt: true,
+          user: { username: true },
+          workspaceId: true,
+        },
         order: { createdAt: 'ASC' },
         relations: { user: true },
         where: [

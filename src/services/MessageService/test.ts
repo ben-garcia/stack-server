@@ -8,7 +8,9 @@ describe('MessageService', () => {
     mockModel = {
       create: jest.fn(),
       find: jest.fn(),
-      save: jest.fn(),
+      save: jest.fn(() => ({
+        user: {},
+      })),
     };
     messageService = new MessageService(mockModel);
   });
@@ -20,6 +22,12 @@ describe('MessageService', () => {
   describe('getAllByChannelId', () => {
     it('should call findOne method from the model', () => {
       const params = {
+        select: {
+          id: true,
+          content: true,
+          createdAt: true,
+          user: { username: true },
+        },
         order: { createdAt: 'ASC' },
         relations: { user: true },
         where: { channel: { id: 1 } },

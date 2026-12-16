@@ -360,6 +360,7 @@ describe('Channel Routes', () => {
         .getConnection()
         .getRepository<Channel>(Channel)
         .save(channel1ToSave);
+
       const channel2 = {
         name: 'other for channel',
         description: 'jga0ga0jg for channel',

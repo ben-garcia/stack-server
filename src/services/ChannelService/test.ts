@@ -10,7 +10,9 @@ describe('ChannelService', () => {
       findOne: jest.fn(),
       query: jest.fn(),
       update: jest.fn(),
-      save: jest.fn(),
+      save: jest.fn(() => ({
+        members: [],
+      })),
     };
     channelService = new ChannelService(mockModel);
   });
