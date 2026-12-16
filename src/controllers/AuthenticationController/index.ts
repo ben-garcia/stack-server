@@ -126,16 +126,18 @@ class AuthenticationController implements Controller {
               return res.status(500).json({ error: 'Session save failed' });
             }
 
-            // Don't send password back
-            delete (user as { password?: string }).password;
-
-            return res.status(200).json({ user });
+            return res.status(200).json({
+              user: {
+                id: user.id,
+                email: user.email,
+                username: user.username,
+                createdAt: user.createdAt,
+              },
+            });
           });
         }
       }
     } catch (e) {
-      // getting error when running unit test
-
       res
         .status(409)
         .json({ error: 'No user with that email/password combination' });

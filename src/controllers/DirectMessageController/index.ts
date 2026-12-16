@@ -1,7 +1,6 @@
 import Joi, { ObjectSchema } from '@hapi/joi';
 import express, { Request, Response, Router } from 'express';
 
-import { DirectMessage } from '../../entity';
 import {
   checkForTestAccounts,
   checkRedis,
@@ -13,6 +12,16 @@ import {
   UserService,
 } from '../../services';
 import { Controller } from '../types';
+
+interface NewDirectMessageDTO {
+  id: number;
+  content: string;
+  workspaceId: number;
+  user: {
+    username: string;
+  };
+  createdAt: Date;
+}
 
 class DirectMessageController implements Controller {
   public directMessageService: DirectMessageService;
@@ -71,15 +80,6 @@ class DirectMessageController implements Controller {
           Number(userId)
         );
 
-        // quick fix, there should be a better way to do this in typeorm
-        directMessages.forEach((m: DirectMessage) => {
-          delete (m as any).user.password;
-          delete (m as any).user.id;
-          delete (m as any).user.email;
-          delete (m as any).user.createdAt;
-          delete (m as any).user.updatedAt;
-        });
-
         // make sure that the user has at least 1 direct message with teammate
         if (directMessages.length > 0) {
           // save to Redis with a 1 hour expiration
@@ -111,16 +111,13 @@ class DirectMessageController implements Controller {
       // get the user who created the message from the db
       const user = await this.userService.getById(userId);
 
-      let directMessage: DirectMessage | null = null;
+      let directMessage: NewDirectMessageDTO;
       if (user) {
         directMessage = await this.directMessageService.create({
           content: validatedDirectMessage.content,
           user,
           workspaceId,
         });
-
-        //  remove the user before sending it
-        delete (directMessage as any).user;
 
         // Having added a another direct message, delete directMessages from Redis
         // which will cause the server to qeury the db for the updated list

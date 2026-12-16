@@ -111,13 +111,6 @@ class ChannelController implements Controller {
         Number(channelId)
       );
 
-      channel?.members.forEach((m: User) => {
-        delete (m as { createdAt?: Date }).createdAt;
-        delete (m as { email?: string }).email;
-        delete (m as { password?: string }).password;
-        delete (m as { updatedAt?: Date }).updatedAt;
-      });
-
       if (channel && channel.members && channel!.members!.length > 0) {
         // having passed userSession middleware
         const { userId, username } = req.session;
@@ -147,11 +140,9 @@ class ChannelController implements Controller {
       // store the users to add as members
       const members: User[] = [];
       // get the creator of the channel
-      const user = await this.userService.getById(userId as number);
+      const user = await this.userService.getById(Number(userId));
 
-      if (user) {
-        members.push(user);
-      }
+      if (user) members.push(user);
 
       if (
         validatedChannel.members &&
@@ -184,22 +175,9 @@ class ChannelController implements Controller {
           members: [...members],
         });
 
-        if (channel.members) {
-          channel.members.forEach((innerUser: User) => {
-            delete (innerUser as { hashPassword?: any }).hashPassword;
-            delete (innerUser as { password?: string }).password;
-          });
-        }
-
-        const channelResponse: any = { ...channel };
-        delete channelResponse.workspace;
-        delete channelResponse.members;
-
         this.redisService.deleteKey(`user:${userId}-${username}:channels`);
 
-        res
-          .status(201)
-          .json({ message: 'Channel Created', channel: channelResponse });
+        res.status(201).json({ message: 'Channel Created', channel });
       }
     } catch (e) {
       console.log('createChannel Error: ', e);

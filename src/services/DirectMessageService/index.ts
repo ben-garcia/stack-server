@@ -16,6 +16,16 @@ interface DirectMessageDTO {
   workspaceId: number;
 }
 
+interface NewDirectMessageDTO {
+  id: number;
+  content: string;
+  workspaceId: number;
+  user: {
+    username: string;
+  };
+  createdAt: Date;
+}
+
 class DirectMessageService {
   private directMessageRepository: Repository<DirectMessage>;
 
@@ -29,6 +39,15 @@ class DirectMessageService {
     userId: number
   ): Promise<DirectMessage[]> {
     return this.directMessageRepository.find({
+      select: {
+        id: true,
+        content: true,
+        workspaceId: true,
+        createdAt: true,
+        user: {
+          username: true,
+        },
+      },
       order: { createdAt: 'ASC' },
       relations: { user: true },
       where: [
@@ -38,11 +57,23 @@ class DirectMessageService {
     });
   }
 
-  async create(directMessage: DirectMessageDTO): Promise<DirectMessage> {
-    const newDirectMessage = this.directMessageRepository.create(directMessage);
-    await this.directMessageRepository.save(newDirectMessage);
+  async create(directMessage: DirectMessageDTO): Promise<NewDirectMessageDTO> {
+    const newDirectMessageToSave =
+      this.directMessageRepository.create(directMessage);
+    const savedDirectMessage = await this.directMessageRepository.save(
+      newDirectMessageToSave
+    );
 
-    return newDirectMessage;
+    const {
+      updatedAt: _updatedAt,
+      user,
+      ...newDirectMessage
+    } = savedDirectMessage;
+
+    return {
+      ...newDirectMessage,
+      user: { username: user.username },
+    };
   }
 }
 

@@ -35,9 +35,19 @@ class WorkspaceService {
     });
   }
 
-  async create(workspace: WorkspaceDTO): Promise<Workspace> {
-    const newWorkspace = this.workspaceRepository.create(workspace);
-    await this.workspaceRepository.save(newWorkspace);
+  async create(
+    workspace: WorkspaceDTO
+  ): Promise<Pick<Workspace, 'id' | 'name' | 'createdAt'>> {
+    const newWorkspaceToSave = this.workspaceRepository.create(workspace);
+    const savedWorkspace =
+      await this.workspaceRepository.save(newWorkspaceToSave);
+    const {
+      channels: _channels,
+      owner: _owner,
+      teammates: _teammates,
+      updatedAt: _updatedAt,
+      ...newWorkspace
+    } = savedWorkspace;
 
     return newWorkspace;
   }

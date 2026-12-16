@@ -65,15 +65,6 @@ class MessageController implements Controller {
         Number(channelId)
       );
 
-      // quick fix, there should be a better way to do this in typeorm
-      messages.forEach((m: Message) => {
-        delete (m as any).user.password;
-        delete (m as any).user.id;
-        delete (m as any).user.email;
-        delete (m as any).user.createdAt;
-        delete (m as any).user.updatedAt;
-      });
-
       // make sure that the user has at least 1 channel
       if (messages.length > 0) {
         // save to Redis with a 1 hour expiration
@@ -104,7 +95,7 @@ class MessageController implements Controller {
       const channel = await this.channelService.getById(channelId);
       // get the user who created the message from the db
       const user = await this.userService.getById(userId);
-      let message: Message | null = null;
+      let message: Pick<Message, 'id' | 'content' | 'createdAt'> | null = null;
 
       if (channel && user) {
         message = await this.messageService.create({
@@ -112,11 +103,6 @@ class MessageController implements Controller {
           content: validatedMessage.content,
           user,
         });
-
-        //  remove the user before sending it
-        delete (message as any).user;
-        //  remove the channel before sending to the client
-        delete (message as any).channel;
 
         // Having added a another message, delete messages from Redis
         // which will cause the server to qeury the db for the updated list

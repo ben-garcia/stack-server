@@ -54,6 +54,18 @@ class ChannelService {
 
   async getMembersByChannelId(channelId: number): Promise<Channel | null> {
     return this.channelRepository.findOne({
+      select: {
+        id: true,
+        description: true,
+        name: true,
+        private: true,
+        topic: true,
+        createdAt: true,
+        members: {
+          id: true,
+          username: true,
+        },
+      },
       where: { id: channelId },
       relations: {
         members: true,
@@ -61,11 +73,20 @@ class ChannelService {
     });
   }
 
-  async create(channel: ChannelDTO): Promise<Channel> {
+  async create(
+    channel: ChannelDTO
+  ): Promise<Pick<Channel, 'id' | 'description' | 'topic' | 'createdAt'>> {
     const newChannel = this.channelRepository.create(channel);
-    await this.channelRepository.save(newChannel);
+    const savedChannel = await this.channelRepository.save(newChannel);
+    const {
+      members: _members,
+      messages: _messages,
+      workspace: _workspace,
+      updatedAt: _updatedAt,
+      ...updatedChannel
+    } = savedChannel;
 
-    return newChannel;
+    return updatedChannel;
   }
 
   async update(channelId: number, channel: UpdateChannelDTO) {

@@ -180,7 +180,7 @@ class TestUtils {
         const userCopy = { ...user };
         delete userCopy.hashPassword;
         delete userCopy.password;
-        // change 'createdAt', and 'updatedAt' from to string
+        // stringify createdAt field.
         (userCopy as any).createdAt = userCopy.createdAt.toISOString();
         (userCopy as any).updatedAt = userCopy.updatedAt.toISOString();
 
@@ -191,7 +191,6 @@ class TestUtils {
         const channelCopy = { ...channel };
         delete (channelCopy as any).id;
         delete (channelCopy as any).createdAt;
-        delete (channelCopy as any).updatedAt;
 
         entitiesToReturn.push(channelCopy);
       });
@@ -214,7 +213,6 @@ class TestUtils {
         const messageCopy = { ...message };
 
         messageCopy.createdAt = messageCopy.createdAt.toISOString();
-        messageCopy.updatedAt = messageCopy.updatedAt.toISOString();
 
         delete (messageCopy as any).channel;
 

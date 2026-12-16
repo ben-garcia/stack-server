@@ -42,15 +42,31 @@ class MessageService {
 
   async getAllByChannelId(channelId: number): Promise<Message[]> {
     return this.messageRepository.find({
+      select: {
+        id: true,
+        content: true,
+        createdAt: true,
+        user: {
+          username: true,
+        },
+      },
       where: { channel: { id: channelId } },
       relations: { user: true },
       order: { createdAt: 'ASC' },
     });
   }
 
-  async create(message: MessageDTO): Promise<Message> {
-    const newMessage = this.messageRepository.create(message);
-    await this.messageRepository.save(newMessage);
+  async create(
+    message: MessageDTO
+  ): Promise<Pick<Message, 'id' | 'content' | 'createdAt'>> {
+    const messageToCreate = this.messageRepository.create(message);
+    const savedMessage = await this.messageRepository.save(messageToCreate);
+    const {
+      user: _user,
+      channel: _channel,
+      updatedAt: _updatedAt,
+      ...newMessage
+    } = savedMessage;
 
     return newMessage;
   }

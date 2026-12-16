@@ -139,10 +139,6 @@ class WorkspaceController implements Controller {
           teammates: [user],
         });
 
-        // remove the user before sending it
-        delete (workspace as any).owner;
-        delete (workspace as any).teammates;
-
         // Having added a another workspace, delete workspaces from Redis
         // which will cause the server to qeury the db for the updated list
         this.redisService.deleteKey(`user:${userId}-${username}:workspaces`);
