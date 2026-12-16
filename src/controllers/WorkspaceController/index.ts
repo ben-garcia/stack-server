@@ -179,8 +179,8 @@ class WorkspaceController implements Controller {
       }
 
       // Wait for every lookup to finish.
-      // Fixes race condition, the issue where response is sent without finishing username lookups,
-      // when using forEach method.
+      // Fixes race condition, the issue where response is sent without
+      // finishing username lookups, when using forEach method.
       const results = await Promise.all(
         // Query the database for a user that matches 'username'.
         usernames.map(async requestedUsername => ({
