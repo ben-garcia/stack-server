@@ -13,8 +13,7 @@ const getDataSourceOptions = (): DataSourceOptions => {
       entities: [User, Channel, DirectMessage, Message, Workspace],
       synchronize: false, // typically false in production
     };
-  }
-  if (process.env.NODE_ENV === 'test') {
+  } else if (process.env.NODE_ENV === 'test') {
     return {
       type: 'postgres',
       host: 'localhost',
