@@ -24,8 +24,56 @@ class WorkspaceService {
   }
 
   async getUserWorkspacesById(userId: string): Promise<Workspace[]> {
-    return this.workspaceRepository.query(`
-        SELECT workspaces.id, workspaces.name, workspaces."ownerId" FROM workspaces INNER JOIN user_workspaces ON workspaces.id = user_workspaces.workspace INNER JOIN users ON user_workspaces.user = users.id and users.id = ${userId}`);
+    /* Repository example: { id: 1, name: 'name', owner: { id: 1 } } */
+    // return this.workspaceRepository.find({
+    //   select: {
+    //     id: true,
+    //     name: true,
+    //     owner: {
+    //       id: true
+    //     }
+    //   },
+    //   relations: {
+    //     owner: true
+    //   },
+    //   where: {
+    //     owner: {
+    //       id: Number(userId)
+    //     },
+    //   }
+    // });
+
+    /* Query Builder example: { id: 1, name: 'name', owner: { id: 1 } } */
+    // return this.workspaceRepository
+    //   .createQueryBuilder('workspace')
+    //   .select(['workspace.id', 'workspace.name', 'owner.id'])
+    //   .innerJoin('workspace.owner', 'owner', 'workspace.owner = :userId', { userId })
+    //   .getMany();
+
+    /* Query example: { id: 1, name: 'name', ownerId: 1 } */
+    return this.workspaceRepository
+      .createQueryBuilder('workspace')
+      .select('workspace.id', 'id')
+      .addSelect('workspace.name', 'name')
+      .addSelect('owner.id', 'ownerId')
+      .innerJoin('workspace.owner', 'owner', 'workspace.owner = :userId', {
+        userId,
+      })
+      .getRawMany();
+
+    /* Query example: {id: 1, name: 'name', ownerId: 1 } */
+    //  return this.workspaceRepository.query(`
+    //    SELECT
+    //      workspaces.id,
+    //      workspaces.name,
+    //      workspaces."ownerId"
+    //    FROM workspaces
+    //    INNER JOIN user_workspaces
+    //    ON workspaces.id = user_workspaces.workspace
+    //    INNER JOIN users
+    //    ON user_workspaces.user = users.id
+    //    WHERE users.id = $1;
+    // `, [userId]);
   }
 
   async getWorkspaceById(workspaceId: number): Promise<Workspace | null> {
