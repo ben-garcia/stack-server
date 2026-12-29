@@ -103,11 +103,11 @@ describe('Workspace Routes', () => {
     });
   });
 
-  describe('PUT /api/workspaces/:workspaceId', () => {
+  describe('PATCH /api/workspaces/:workspaceId', () => {
     it('should fail when request is missing session cookie', async () => {
       const teammatesToAdd = ['test', 'fails'];
       const response = await request(testUtils.getApp())
-        .put('/api/workspaces/1')
+        .patch('/api/workspaces/1')
         .send(teammatesToAdd)
         .set('Accept', 'application/json')
         .expect('Content-Type', /json/)
@@ -166,7 +166,7 @@ describe('Workspace Routes', () => {
         .save(workspaceToSave);
       const teammatesToAdd = [userOne.username, userTwo.username];
       const response = await request(testUtils.getApp())
-        .put(`/api/workspaces/${workspaceInDB.id}`)
+        .patch(`/api/workspaces/${workspaceInDB.id}`)
         .send(teammatesToAdd)
         .set('Cookie', sessionCookie)
         .set('Accept', 'application/json')
@@ -200,7 +200,7 @@ describe('Workspace Routes', () => {
         .save(workspaceToSave);
       const teammatesToAdd = ['theresNoUser', 'noUserExists'];
       const response = await request(testUtils.getApp())
-        .put(`/api/workspaces/${workspaceInDB.id}`)
+        .patch(`/api/workspaces/${workspaceInDB.id}`)
         .send(teammatesToAdd)
         .set('Cookie', sessionCookie)
         .set('Accept', 'application/json')
@@ -234,7 +234,7 @@ describe('Workspace Routes', () => {
         .save(workspaceToSave);
       const teammatesToAdd = ['stackguest', 'stacktestuser'];
       const response = await request(testUtils.getApp())
-        .put(`/api/workspaces/${workspaceInDB.id}`)
+        .patch(`/api/workspaces/${workspaceInDB.id}`)
         .send(teammatesToAdd)
         .set('Cookie', sessionCookie)
         .set('Accept', 'application/json')
@@ -296,7 +296,7 @@ describe('Workspace Routes', () => {
         .save(workspaceToSave);
       const teammatesToAdd = [userOne1.username, userTwo2.username];
       const response = await request(testUtils.getApp())
-        .put(`/api/workspaces/${workspaceInDB.id}`)
+        .patch(`/api/workspaces/${workspaceInDB.id}`)
         .send(teammatesToAdd)
         .set('Cookie', sessionCookie)
         .set('Accept', 'application/json')

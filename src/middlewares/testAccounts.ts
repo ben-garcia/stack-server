@@ -9,11 +9,11 @@ const checkForTestAccounts = (
   next: NextFunction
 ) => {
   const method = req.method.toUpperCase();
-  // check if a testing user is requesting 'POST' || 'PUT',
+  // check if a testing user is requesting 'POST' || 'PATCH',
   // if they are then send error message
   // and prevent the request from moving up the chain
   if (
-    (method === 'POST' || method === 'PUT') &&
+    (method === 'POST' || method === 'PATCH') &&
     (req.session.username === 'stackguest' ||
       req.session.username === 'stacktestuser')
   ) {

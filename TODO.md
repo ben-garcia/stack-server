@@ -71,20 +71,20 @@
 
     - [ ] /workspaces POST
       - create a new Workspace
-    - [ ] /workspaces/:id PUT
+    - [ ] /workspaces/:id PATCH
       - update a Workspace
 
   - [ ] Channels
 
     - [ ] /channels POST
       - create a channel
-    - [ ] /channels PUT
+    - [ ] /channels PATCH
       - edit a channel
 
   - [ ] Messages
     - [ ] /messages POST
       - create a new message
-    - [ ] /messages/:id PUT
+    - [ ] /messages/:id PATCH
       - update a message
     - [ ] /messages/:id DELETE
       - delete a message

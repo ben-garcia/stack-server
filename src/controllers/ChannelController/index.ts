@@ -66,7 +66,7 @@ class ChannelController implements Controller {
       checkForTestAccounts,
       this.createChannel
     );
-    this.router.put(
+    this.router.patch(
       '/:channelId',
       checkUserSession,
       checkForTestAccounts,

@@ -50,7 +50,7 @@ class WorkspaceController implements Controller {
       checkForTestAccounts,
       this.createWorkspace
     );
-    this.router.put(
+    this.router.patch(
       '/:workspaceId',
       checkUserSession,
       checkForTestAccounts,

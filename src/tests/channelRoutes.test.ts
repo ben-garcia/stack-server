@@ -129,7 +129,7 @@ describe('Channel Routes', () => {
     });
   });
 
-  describe('PUT /api/channels/:channelId', () => {
+  describe('PATCH /api/channels/:channelId', () => {
     let channelInDB: any;
 
     beforeEach(async () => {
@@ -156,7 +156,7 @@ describe('Channel Routes', () => {
         members: [userInDB.username],
       };
       const response = await request(testUtils.getApp())
-        .put(`/api/channels/${channelInDB.id}`)
+        .patch(`/api/channels/${channelInDB.id}`)
         .send(body)
         .set('Accept', 'application/json')
         .expect('Content-Type', /json/)
@@ -173,7 +173,7 @@ describe('Channel Routes', () => {
         members: [userInDB.username],
       };
       const response = await request(testUtils.getApp())
-        .put(`/api/channels/${channelInDB.id}`)
+        .patch(`/api/channels/${channelInDB.id}`)
         .send(body)
         .set('Cookie', sessionCookie)
         .set('Accept', 'application/json')
@@ -191,7 +191,7 @@ describe('Channel Routes', () => {
         topic: 'new topic',
       };
       const response = await request(testUtils.getApp())
-        .put(`/api/channels/${channelInDB.id}`)
+        .patch(`/api/channels/${channelInDB.id}`)
         .send(body)
         .set('Cookie', sessionCookie)
         .set('Accept', 'application/json')
@@ -209,7 +209,7 @@ describe('Channel Routes', () => {
         description: 'new description',
       };
       const response = await request(testUtils.getApp())
-        .put(`/api/channels/${channelInDB.id}`)
+        .patch(`/api/channels/${channelInDB.id}`)
         .send(body)
         .set('Cookie', sessionCookie)
         .set('Accept', 'application/json')
@@ -229,7 +229,7 @@ describe('Channel Routes', () => {
         topic: 'best topic',
       };
       const response = await request(testUtils.getApp())
-        .put(`/api/channels/${channelInDB.id}`)
+        .patch(`/api/channels/${channelInDB.id}`)
         .send(body)
         .set('Cookie', sessionCookie)
         .set('Accept', 'application/json')

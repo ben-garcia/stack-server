@@ -164,7 +164,7 @@ class App {
     this.app.use(
       cors({
         credentials: true, // pass the 'Cookie' header
-        methods: ['GET', 'OPTIONS', 'POST', 'PUT'], // supported http methods
+        methods: ['GET', 'OPTIONS', 'POST', 'PATCH'], // supported http methods
         origin: process.env.CLIENT_URL ?? 'http://localhost:3000',
       })
     ); // enable cors
