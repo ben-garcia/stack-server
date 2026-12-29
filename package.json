@@ -17,7 +17,7 @@
     "prepare": "husky",
     "start": "node dist/src/index.js",
     "start:dev": "NODE_ENV=development TS_NODE_FILES=true nodemon -e ts,json --exec \"ts-node --files -P tsconfig.json\" src/index.ts",
-    "start:test": "NODE_ENV=test nodemon --exec ts-node src/index.ts",
+    "start:test": "NODE_ENV=test TS_NODE_FILES=true nodemon -e ts,json --exec \"ts-node --files -P tsconfig.json\" src/index.ts",
     "test": "NODE_ENV=test jest --runInBand",
     "test:coverage": "NODE_ENV=test jest --runInBand --collectCoverage",
     "typecheck": "tsc --noEmit"
