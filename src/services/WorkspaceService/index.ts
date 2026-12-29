@@ -55,10 +55,14 @@ class WorkspaceService {
       .createQueryBuilder('workspace')
       .select('workspace.id', 'id')
       .addSelect('workspace.name', 'name')
-      .addSelect('owner.id', 'ownerId')
-      .innerJoin('workspace.owner', 'owner', 'workspace.owner = :userId', {
-        userId,
-      })
+      .addSelect('workspace.ownerId', 'ownerId')
+      .innerJoin(
+        'user_workspaces',
+        'user_workspace',
+        'user_workspace.workspace = id'
+      )
+      .innerJoin('users', 'user', 'user.id = user_workspace.user')
+      .where('user.id = :userId', { userId })
       .getRawMany();
 
     /* Query example: {id: 1, name: 'name', ownerId: 1 } */
