@@ -3,10 +3,25 @@ import WorkspaceService from '.';
 describe('WorkspaceService', () => {
   let workspaceService: WorkspaceService;
   let mockModel: any;
+  function createMockQueryBuilder<T = any>(rawResult: T[] = []) {
+    const qb: Record<string, jest.Mock> = {
+      select: jest.fn(),
+      addSelect: jest.fn(),
+      innerJoin: jest.fn(),
+      getRawMany: jest.fn().mockResolvedValue(rawResult),
+    };
+
+    // Mock the query builder instance methods
+    qb.select.mockReturnValue(qb);
+    qb.addSelect.mockReturnValue(qb);
+    qb.innerJoin.mockReturnValue(qb);
+
+    return qb;
+  }
 
   beforeEach(() => {
     mockModel = {
-      query: jest.fn(),
+      createQueryBuilder: jest.fn(createMockQueryBuilder),
       findOne: jest.fn(),
       create: jest.fn(),
       save: jest.fn(() => ({
@@ -22,9 +37,9 @@ describe('WorkspaceService', () => {
   });
 
   describe('getUserWorkspacesById', () => {
-    it('should call the query method from the model', () => {
+    it('should call the createQueryBuilder method from the model', () => {
       workspaceService.getUserWorkspacesById('1');
-      expect(mockModel.query).toHaveBeenCalledTimes(1);
+      expect(mockModel.createQueryBuilder).toHaveBeenCalledTimes(1);
     });
   });
   describe('getWorkspaceById', () => {
